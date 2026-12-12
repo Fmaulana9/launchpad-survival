@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Launchpad Survival — do Solana launchpad tokens live past a week?</title>
+<style>
+  :root{
+    --bg:#0b0f14; --panel:#121922; --panel2:#0f151e; --line:#22303f;
+    --text:#e6edf3; --muted:#8fa3b5; --accent:#14f195; --accent2:#9945ff;
+    --warn:#ffb454;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);
+       font:16px/1.55 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  .wrap{max-width:1080px;margin:0 auto;padding:28px 20px 64px}
+  header h1{font-size:2.1rem;margin:0 0 6px;letter-spacing:-.02em}
+  header h1 .grad{background:linear-gradient(90deg,var(--accent),var(--accent2));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .pitch{color:var(--muted);font-size:1.05rem;max-width:760px;margin:0 0 14px}
+  .badge{display:inline-block;border:1px solid var(--line);border-radius:999px;
+    padding:4px 12px;font-size:.82rem;color:var(--muted);margin:0 8px 8px 0}
+  .badge b{color:var(--text);font-weight:600}
+  .badge.warn{border-color:var(--warn);color:var(--warn)}
+  h2{font-size:1.25rem;margin:38px 0 6px}
+  .sub{color:var(--muted);margin:0 0 16px;max-width:820px}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+  .card .big{font-size:1.7rem;font-weight:700;letter-spacing:-.01em}
+  .card .label{color:var(--muted);font-size:.9rem}
+  .findings li{margin:0 0 10px}
+  .panel{background:var(--panel2);border:1px solid var(--line);border-radius:14px;
+    padding:18px;margin:14px 0}
+  canvas{max-height:380px}
+  table{width:100%;border-collapse:collapse;font-size:.92rem}
+  th,td{text-align:right;padding:8px 10px;border-bottom:1px solid var(--line)}
+  th:first-child,td:first-child{text-align:left}
+  th{color:var(--muted);font-weight:600}
+  .scroll{overflow-x:auto}
+  .method{color:var(--muted);font-size:.94rem}
+  .method li{margin-bottom:8px}
+  code{background:#1a2431;border-radius:6px;padding:1px 6px;font-size:.88em}
+  a{color:var(--accent)}
+  footer{margin-top:48px;color:var(--muted);font-size:.88rem;border-top:1px solid var(--line);padding-top:16px}
+  .hidden{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Launchpad <span class="grad">Survival</span></h1>
+    <p class="pitch">Of the tokens launched on Solana launchpads, how many still have
+    real liquidity and trading a week — or a month — later? Built for the Solana
+    trader/researcher deciding which launchpad's tokens are worth watching after
+    launch day. Every number below comes from CoinGecko onchain pool data.</p>
+    <div id="badges"></div>
+  </header>
+
+  <h2>Headline findings</h2>
+  <div class="panel"><ul class="findings" id="findings" style="margin:0;padding-left:20px"></ul></div>
+
+  <div id="cohort-section" class="hidden">
+    <h2>Cohort survival by launchpad</h2>
+    <p class="sub">Share of each launch cohort still holding at least $1k / $10k of
+    pool reserve at ~7 and ~30 days old (CoinGecko Pools Megafilter age cohorts).</p>
+    <div class="panel"><canvas id="chart-survival"></canvas></div>
+    <div class="panel scroll"><table id="cohort-table"></table></div>
+  </div>
+
+  <h2>Where visible volume sits, by pool age</h2>
+  <p class="sub">Share of 24h volume in each launchpad's visible pools, split by how
+  old the pool is. If attention dies in a day, the leftmost bars dominate.</p>
+  <div class="panel"><canvas id="chart-volume-age"></canvas></div>
+
+  <h2>Median liquidity by pool age</h2>
+  <p class="sub">Median pool reserve (USD, log scale) per age bucket. Older visible
+  pools are the survivors — this is what "still alive" liquidity looks like.</p>
+  <div class="panel"><canvas id="chart-reserve-age"></canvas></div>
+
+  <h2>Launchpad scoreboard</h2>
+  <div class="panel scroll"><table id="scoreboard"></table></div>
+
+  <h2>Oldest pools still visibly trading</h2>
+  <p class="sub">The longest-lived pool in each launchpad's visible sample.</p>
+  <div class="panel scroll"><table id="oldest"></table></div>
+
+  <h2>Methodology &amp; limitations</h2>
+  <div class="panel method">
+    <ul id="limitations" style="margin:0;padding-left:20px"></ul>
+    <p style="margin:14px 0 0">Refresh the data with one command:
+    <code>python3 pipeline/fetch_snapshot.py</code> — with a CoinGecko Analyst API
+    key in <code>.env</code> it pulls full age cohorts via the Pools Megafilter
+    endpoint; without a key it falls back to the public GeckoTerminal visible
+    sample and labels the snapshot as such. See <code>README.md</code>.</p>
+  </div>
+
+  <footer id="footer"></footer>
+</div>
+
+<script src="vendor/chart.umd.min.js"></script>
+<script src="data/snapshot.js"></script>
+<script>
+(function(){
+  const S = window.SNAPSHOT;
+  const fmt$ = v => v==null ? "—" : "$" + Math.round(v).toLocaleString("en-US");
+  const fmtPct = v => v==null ? "—" : v + "%";
+  const fmtAge = h => h==null ? "—" : h < 48 ? h.toFixed(0)+"h" : (h/24).toFixed(1)+"d";
+  const COLORS = ["#14f195","#9945ff","#ffb454","#4cc9f0","#f72585","#ffd60a","#80ed99"];
+  const BUCKET_COLORS = ["#f72585","#ffb454","#ffd60a","#80ed99","#14f195","#4cc9f0","#9945ff"];
+  const pro = S.mode === "coingecko-pro-megafilter-cohorts";
+  const totalPools = S.launchpads.reduce((a,lp)=>a+lp.sample_size,0);
+
+  document.getElementById("badges").innerHTML =
+    `<span class="badge">Snapshot <b>${S.generated_at.slice(0,16).replace("T"," ")} UTC</b></span>` +
+    `<span class="badge">Source <b>${S.source.api}</b></span>` +
+    `<span class="badge">Network <b>Solana</b></span>` +
+    `<span class="badge">Pools analysed <b>${totalPools.toLocaleString()}</b></span>` +
+    (pro ? `<span class="badge">Mode <b>full age cohorts (Megafilter)</b></span>`
+         : `<span class="badge warn">Free-tier visible sample — add an Analyst key for full cohorts</span>`);
+
+  document.getElementById("findings").innerHTML =
+    S.headlines.map(h=>`<li>${h}</li>`).join("");
+
+  Chart.defaults.color = "#8fa3b5";
+  Chart.defaults.borderColor = "#22303f";
+  Chart.defaults.font.family = "inherit";
+
+  // Volume share by age bucket (stacked bars per launchpad)
+  new Chart(document.getElementById("chart-volume-age"), {
+    type:"bar",
+    data:{
+      labels:S.launchpads.map(lp=>lp.name),
+      datasets:S.age_buckets.map((label,i)=>({
+        label, backgroundColor:BUCKET_COLORS[i],
+        data:S.launchpads.map(lp=>{
+          const b=lp.age_buckets.find(x=>x.label===label);
+          return b?b.volume_share_pct:0;
+        })
+      }))
+    },
+    options:{responsive:true,
+      scales:{x:{stacked:true},y:{stacked:true,max:100,
+        title:{display:true,text:"% of visible 24h volume"}}},
+      plugins:{tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y}%`}}}}
+  });
+
+  // Median reserve by age bucket (lines per launchpad, log scale)
+  new Chart(document.getElementById("chart-reserve-age"), {
+    type:"line",
+    data:{
+      labels:S.age_buckets,
+      datasets:S.launchpads.map((lp,i)=>({
+        label:lp.name, borderColor:COLORS[i%COLORS.length],
+        backgroundColor:COLORS[i%COLORS.length], tension:.25, spanGaps:true,
+        data:S.age_buckets.map(label=>{
+          const b=lp.age_buckets.find(x=>x.label===label);
+          return b?b.median_reserve_usd:null;
+        })
+      }))
+    },
+    options:{responsive:true,
+      scales:{y:{type:"logarithmic",
+        title:{display:true,text:"median reserve (USD, log)"},
+        ticks:{callback:v=>"$"+Number(v).toLocaleString()}}},
+      plugins:{tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${fmt$(c.parsed.y)}`}}}}
+  });
+
+  // Cohort survival (Pro mode only)
+  if (pro) {
+    document.getElementById("cohort-section").classList.remove("hidden");
+    const get = (lp,label,key)=>{
+      const c=(lp.cohorts||[]).find(x=>x.label===label);
+      return c?c.survival[key]:null;
+    };
+    new Chart(document.getElementById("chart-survival"), {
+      type:"bar",
+      data:{
+        labels:S.launchpads.map(lp=>lp.name),
+        datasets:[
+          {label:"~7d, reserve ≥ $1k", backgroundColor:"#14f195",
+           data:S.launchpads.map(lp=>get(lp,"~7d (6-8d old)","reserve_gte_1000_usd_pct"))},
+          {label:"~7d, reserve ≥ $10k", backgroundColor:"#0a7d55",
+           data:S.launchpads.map(lp=>get(lp,"~7d (6-8d old)","reserve_gte_10000_usd_pct"))},
+          {label:"~30d, reserve ≥ $1k", backgroundColor:"#9945ff",
+           data:S.launchpads.map(lp=>get(lp,"~30d (28-32d old)","reserve_gte_1000_usd_pct"))},
+          {label:"~30d, reserve ≥ $10k", backgroundColor:"#5b21b6",
+           data:S.launchpads.map(lp=>get(lp,"~30d (28-32d old)","reserve_gte_10000_usd_pct"))},
+        ]
+      },
+      options:{responsive:true,
+        scales:{y:{title:{display:true,text:"% of cohort surviving"}}},
+        plugins:{tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y}%`}}}}
+    });
+    let rows = `<tr><th>Launchpad</th><th>Cohort</th><th>Pools</th>
+      <th>≥$1k</th><th>≥$10k</th><th>Still trading</th>
+      <th>Median reserve</th><th>Median 24h vol</th></tr>`;
+    for (const lp of S.launchpads) for (const c of (lp.cohorts||[])) {
+      rows += `<tr><td>${lp.name}</td><td>${c.label}${c.truncated_at_page_cap?" *":""}</td>
+        <td>${c.pool_count.toLocaleString()}</td>
+        <td>${fmtPct(c.survival.reserve_gte_1000_usd_pct)}</td>
+        <td>${fmtPct(c.survival.reserve_gte_10000_usd_pct)}</td>
+        <td>${fmtPct(c.still_trading_pct)}</td>
+        <td>${fmt$(c.median_reserve_usd)}</td>
+        <td>${fmt$(c.median_volume_h24_usd)}</td></tr>`;
+    }
+    document.getElementById("cohort-table").innerHTML = rows +
+      `<tr><td colspan="8" style="text-align:left;color:var(--muted)">
+       * cohort hit the pagination cap; rates computed on the fetched subset.</td></tr>`;
+  }
+
+  // Scoreboard
+  let sb = `<tr><th>Launchpad</th><th>Pools</th><th>Visible reserve</th>
+    <th>Visible 24h volume</th><th>Median pool age</th>
+    <th>Volume from &lt;24h pools</th><th>Pools &gt;7d old</th></tr>`;
+  for (const lp of S.launchpads) {
+    sb += `<tr><td>${lp.name}</td><td>${lp.sample_size}</td>
+      <td>${fmt$(lp.total_reserve_usd)}</td>
+      <td>${fmt$(lp.total_volume_h24_usd)}</td>
+      <td>${fmtAge(lp.median_age_hours)}</td>
+      <td>${fmtPct(lp.volume_from_under_24h_pct)}</td>
+      <td>${lp.pools_older_than_7d}</td></tr>`;
+  }
+  document.getElementById("scoreboard").innerHTML = sb;
+
+  // Oldest visible pool per launchpad
+  let ol = `<tr><th>Launchpad</th><th>Pool</th><th>Created</th><th>Age</th>
+    <th>Reserve</th><th>24h volume</th></tr>`;
+  for (const lp of S.launchpads) {
+    const p = lp.oldest_visible_pool;
+    if (!p) continue;
+    ol += `<tr><td>${lp.name}</td><td>${p.name||"—"}</td>
+      <td>${(p.pool_created_at||"").slice(0,10)}</td><td>${fmtAge(p.age_hours)}</td>
+      <td>${fmt$(p.reserve_usd)}</td><td>${fmt$(p.volume_h24_usd)}</td></tr>`;
+  }
+  document.getElementById("oldest").innerHTML = ol;
+
+  document.getElementById("limitations").innerHTML =
+    S.limitations.map(l=>`<li>${l}</li>`).join("");
+
+  document.getElementById("footer").innerHTML =
+    `Launchpad Survival — Long Tail: CoinGecko API Hackathon on Solana, ` +
+    `Analytics, Data &amp; Media track. Data: ${S.source.endpoint} ` +
+    `(network: solana), fetched ${S.generated_at}. ` +
+    `Snapshot mode: ${S.mode}.`;
+})();
+</script>
+</body>
+</html>
