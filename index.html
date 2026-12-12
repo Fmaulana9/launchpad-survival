@@ -18,6 +18,9 @@
   header h1 .grad{background:linear-gradient(90deg,var(--accent),var(--accent2));
     -webkit-background-clip:text;background-clip:text;color:transparent}
   .pitch{color:var(--muted);font-size:1.05rem;max-width:760px;margin:0 0 14px}
+  .hook{font-size:1.35rem;font-weight:700;letter-spacing:-.01em;margin:0 0 14px;max-width:820px}
+  .hook .num{color:var(--accent)}
+  .hook .small{display:block;font-size:.9rem;font-weight:400;color:var(--muted);margin-top:4px}
   .badge{display:inline-block;border:1px solid var(--line);border-radius:999px;
     padding:4px 12px;font-size:.82rem;color:var(--muted);margin:0 8px 8px 0}
   .badge b{color:var(--text);font-weight:600}
@@ -53,6 +56,7 @@
     real liquidity and trading a week — or a month — later? Built for the Solana
     trader/researcher deciding which launchpad's tokens are worth watching after
     launch day. Every number below comes from CoinGecko onchain pool data.</p>
+    <p class="hook hidden" id="hook"></p>
     <div id="badges"></div>
   </header>
 
@@ -67,6 +71,13 @@
     with zero volume, so read <b>still trading</b> and <b>≥$10k reserve</b> as the
     survival signals, not ≥$1k. Cohorts marked * hit the pagination cap and are the
     newest time slice of their window.</p>
+    <h2 style="margin-top:8px">The decay curve — still trading, by cohort age</h2>
+    <p class="sub">Share of indexed pools in each age cohort that traded
+    &gt; $100 in 24h. Cohorts are cross-sectional (different launch days, not
+    the same pools tracked), and older cohorts are more selected because dead
+    pools drop out of the index — so a rise at ~30d is index attrition, not
+    revival. The collapse from launch to ~7d is the signal.</p>
+    <div class="panel"><canvas id="chart-decay"></canvas></div>
     <div class="panel"><canvas id="chart-survival"></canvas></div>
     <div class="panel scroll"><table id="cohort-table"></table></div>
   </div>
@@ -181,6 +192,54 @@
   if (pro) {
     document.getElementById("visible-sections").classList.add("hidden");
     document.getElementById("cohort-section").classList.remove("hidden");
+
+    // Hook stat from the largest venue's ~7d cohort.
+    const pump = S.launchpads.find(lp=>lp.dex_id==="pump-fun");
+    const pump7 = pump && (pump.cohorts||[]).find(c=>c.label==="~7d (6-8d old)");
+    if (pump7 && pump7.pool_count) {
+      const hook = document.getElementById("hook");
+      hook.innerHTML =
+        `Only <span class="num">${pump7.still_trading_pct}%</span> of indexed ` +
+        `Pump.fun pools still trade &gt; $100/day one week after launch.` +
+        `<span class="small">n=${pump7.pool_count.toLocaleString()} indexed pools ` +
+        `aged 6–8 days${pump7.truncated_at_page_cap ? ", newest slice truncated at page cap" : ""}. ` +
+        `Survival among indexed pools is an upper bound — see methodology.</span>`;
+      hook.classList.remove("hidden");
+    }
+
+    // Decay curve: still-trading % vs cohort age, one line per launchpad.
+    const cohortLabels = (S.launchpads.find(lp=>(lp.cohorts||[]).length)||{cohorts:[]})
+      .cohorts.map(c=>c.label);
+    new Chart(document.getElementById("chart-decay"), {
+      type:"line",
+      data:{
+        labels:cohortLabels.map(l=>l.split(" ")[0]),
+        datasets:S.launchpads
+          .map((lp,i)=>({lp,i}))
+          .filter(({lp})=>(lp.cohorts||[]).some(c=>c.pool_count>0))
+          .map(({lp,i})=>({
+            label:lp.name, borderColor:COLORS[i%COLORS.length],
+            backgroundColor:COLORS[i%COLORS.length], tension:.25,
+            spanGaps:false, pointRadius:3,
+            data:cohortLabels.map(label=>{
+              const c=(lp.cohorts||[]).find(x=>x.label===label);
+              return c && c.pool_count ? c.still_trading_pct : null;
+            })
+          }))
+      },
+      options:{responsive:true,
+        scales:{y:{min:0,title:{display:true,
+          text:"% of indexed cohort still trading > $100/24h"}},
+          x:{title:{display:true,text:"cohort age"}}},
+        plugins:{tooltip:{callbacks:{label:c=>{
+          const lp=S.launchpads.find(x=>x.name===c.dataset.label);
+          const cohort=(lp.cohorts||[])[c.dataIndex];
+          return ` ${c.dataset.label}: ${c.parsed.y}% still trading` +
+            (cohort?` (n=${cohort.pool_count.toLocaleString()}` +
+              `${cohort.truncated_at_page_cap?", truncated":""})`:"");
+        }}}}}
+    });
+
     const get = (lp,label,key)=>{
       const c=(lp.cohorts||[]).find(x=>x.label===label);
       if (!c) return null;

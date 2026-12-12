@@ -10,8 +10,9 @@ Two modes, chosen automatically:
    Uses the CoinGecko Pro API Pools Megafilter endpoint
    (GET https://pro-api.coingecko.com/api/v3/onchain/pools/megafilter,
    Analyst plan or above) to pull complete age cohorts per launchpad:
-   pools aged 0-48h, 6-8 days and 28-32 days. Survival = share of the
-   cohort still holding >= $1k / >= $10k reserve (and trading) at that age.
+   pools aged 0-48h, ~1d, ~3d, ~7d, ~14d and ~30d, forming a survival
+   decay curve. Survival = share of the cohort still trading > $100/24h
+   (and holding >= $1k / >= $10k reserve) at that age.
 
 2. Free fallback mode (no key):
    Uses the public GeckoTerminal API (CoinGecko's onchain product, same
@@ -65,10 +66,14 @@ AGE_BUCKETS = [
     (720, float("inf"), "30d+"),
 ]
 
-# Pro-mode cohorts: (label, min_age_hours, max_age_hours)
+# Pro-mode cohorts: (label, min_age_hours, max_age_hours). The ~1d/~3d/~14d
+# windows fill in the survival decay curve between launch and ~30d.
 COHORTS = [
     ("0-2d (launch window)", 0, 48),
+    ("~1d (20-28h old)", 20, 28),
+    ("~3d (60-84h old)", 60, 84),
     ("~7d (6-8d old)", 144, 192),
+    ("~14d (13-15d old)", 312, 360),
     ("~30d (28-32d old)", 672, 768),
 ]
 
@@ -316,6 +321,26 @@ def build_headlines(mode, launchpads):
         # report ~$1.3k median reserve at birth and keep it with zero
         # volume, so that threshold mostly measures the curve's starting
         # reserve. Still-trading and >= $10k are the survival signals.
+        # Decay headline for the largest venue: still-trading share across
+        # the cohort age curve. Cross-sectional, indexed pools only.
+        pump = next((lp for lp in launchpads if lp["dex_id"] == "pump-fun"),
+                    None)
+        if pump:
+            by_label = {c["label"]: c for c in pump.get("cohorts", [])}
+            curve = [(lbl, by_label[lbl]) for lbl in
+                     ("~1d (20-28h old)", "~3d (60-84h old)",
+                      "~7d (6-8d old)", "~14d (13-15d old)")
+                     if lbl in by_label and by_label[lbl]["pool_count"]]
+            if len(curve) >= 3:
+                pts = " → ".join(
+                    f"{c['still_trading_pct']}% at {lbl.split(' ')[0]} "
+                    f"(n={c['pool_count']:,})" for lbl, c in curve)
+                headlines.append(
+                    f"The decay curve (Pump.fun, share of indexed pools "
+                    f"still trading > $100/24h by cohort age): {pts}. "
+                    f"Trading activity collapses within days of launch; "
+                    f"the ~30d figure is not comparable — see index "
+                    f"attrition in the limitations.")
         for lp in launchpads:
             by_label = {c["label"]: c for c in lp.get("cohorts", [])}
             c7 = by_label.get("~7d (6-8d old)")
@@ -431,9 +456,15 @@ def main():
             "the index over time, so a ~30d cohort can look more alive "
             "than a ~7d cohort (e.g. still-trading share rising with age). "
             "That is index attrition, not tokens coming back to life.",
-            "Cohorts are cross-sectional: pools aged 6-8d / 28-32d today, "
-            "measured at their current reserve and 24h volume. They are "
-            "not the same pools tracked over time.",
+            "Cohorts are cross-sectional: pools aged ~1d / ~3d / ~7d / "
+            "~14d / ~30d today, measured at their current reserve and 24h "
+            "volume. They are not the same pools tracked over time, so the "
+            "decay curve compares different launch days, not one cohort "
+            "aging. Still-trading uses trailing 24h volume: for ~1d "
+            "cohorts that window includes the launch frenzy, and for the "
+            "0-2d launch-window slice (newest pools can be minutes old) it "
+            "is truncated by pool age — read the ~1d to ~3d drop as "
+            "activity after launch day.",
             f"Pagination capped at {PRO_MAX_PAGES} pages "
             f"({PRO_MAX_PAGES * 20} pools) per cohort, sorted newest-first "
             "(sort=pool_created_at_desc). A truncated cohort is therefore "
