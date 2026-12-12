@@ -61,12 +61,17 @@
 
   <div id="cohort-section" class="hidden">
     <h2>Cohort survival by launchpad</h2>
-    <p class="sub">Share of each launch cohort still holding at least $1k / $10k of
-    pool reserve at ~7 and ~30 days old (CoinGecko Pools Megafilter age cohorts).</p>
+    <p class="sub">CoinGecko Pools Megafilter age cohorts, newest first. Megafilter
+    only returns pools CoinGecko still indexes, so this is survival among indexed
+    pools — an upper bound. Bonding-curve pools report ~$1.3k median reserve even
+    with zero volume, so read <b>still trading</b> and <b>≥$10k reserve</b> as the
+    survival signals, not ≥$1k. Cohorts marked * hit the pagination cap and are the
+    newest time slice of their window.</p>
     <div class="panel"><canvas id="chart-survival"></canvas></div>
     <div class="panel scroll"><table id="cohort-table"></table></div>
   </div>
 
+  <div id="visible-sections">
   <h2>Where visible volume sits, by pool age</h2>
   <p class="sub">Share of 24h volume in each launchpad's visible pools, split by how
   old the pool is. If attention dies in a day, the leftmost bars dominate.</p>
@@ -84,12 +89,14 @@
   <p class="sub">The longest-lived pool in each launchpad's visible sample.</p>
   <div class="panel scroll"><table id="oldest"></table></div>
 
+  </div>
+
   <h2>Methodology &amp; limitations</h2>
   <div class="panel method">
     <ul id="limitations" style="margin:0;padding-left:20px"></ul>
     <p style="margin:14px 0 0">Refresh the data with one command:
     <code>python3 pipeline/fetch_snapshot.py</code> — with a CoinGecko Analyst API
-    key in <code>.env</code> it pulls full age cohorts via the Pools Megafilter
+    key in <code>.env</code> it pulls age cohorts via the Pools Megafilter
     endpoint; without a key it falls back to the public GeckoTerminal visible
     sample and labels the snapshot as such. See <code>README.md</code>.</p>
   </div>
@@ -115,8 +122,8 @@
     `<span class="badge">Source <b>${S.source.api}</b></span>` +
     `<span class="badge">Network <b>Solana</b></span>` +
     `<span class="badge">Pools analysed <b>${totalPools.toLocaleString()}</b></span>` +
-    (pro ? `<span class="badge">Mode <b>full age cohorts (Megafilter)</b></span>`
-         : `<span class="badge warn">Free-tier visible sample — add an Analyst key for full cohorts</span>`);
+    (pro ? `<span class="badge warn">Mode <b>Megafilter cohorts — indexed pools only, newest-first</b></span>`
+         : `<span class="badge warn">Free-tier visible sample — add an Analyst key for age cohorts</span>`);
 
   document.getElementById("findings").innerHTML =
     S.headlines.map(h=>`<li>${h}</li>`).join("");
@@ -125,7 +132,8 @@
   Chart.defaults.borderColor = "#22303f";
   Chart.defaults.font.family = "inherit";
 
-  // Volume share by age bucket (stacked bars per launchpad)
+  // Visible-sample charts (free mode only; hidden in Pro mode)
+  if (!pro) {
   new Chart(document.getElementById("chart-volume-age"), {
     type:"bar",
     data:{
@@ -165,35 +173,41 @@
       plugins:{tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${fmt$(c.parsed.y)}`}}}}
   });
 
-  // Cohort survival (Pro mode only)
+  }
+
+  // Cohort survival (Pro mode only). In Pro mode the merged cohorts leave
+  // gaps in age buckets, so the visible-sample charts/scoreboard would
+  // mislead; hide them and let the cohort section carry the story.
   if (pro) {
+    document.getElementById("visible-sections").classList.add("hidden");
     document.getElementById("cohort-section").classList.remove("hidden");
     const get = (lp,label,key)=>{
       const c=(lp.cohorts||[]).find(x=>x.label===label);
-      return c?c.survival[key]:null;
+      if (!c) return null;
+      return key==="still_trading_pct" ? c.still_trading_pct : c.survival[key];
     };
     new Chart(document.getElementById("chart-survival"), {
       type:"bar",
       data:{
         labels:S.launchpads.map(lp=>lp.name),
         datasets:[
-          {label:"~7d, reserve ≥ $1k", backgroundColor:"#14f195",
-           data:S.launchpads.map(lp=>get(lp,"~7d (6-8d old)","reserve_gte_1000_usd_pct"))},
+          {label:"~7d, still trading >$100/24h", backgroundColor:"#14f195",
+           data:S.launchpads.map(lp=>get(lp,"~7d (6-8d old)","still_trading_pct"))},
           {label:"~7d, reserve ≥ $10k", backgroundColor:"#0a7d55",
            data:S.launchpads.map(lp=>get(lp,"~7d (6-8d old)","reserve_gte_10000_usd_pct"))},
-          {label:"~30d, reserve ≥ $1k", backgroundColor:"#9945ff",
-           data:S.launchpads.map(lp=>get(lp,"~30d (28-32d old)","reserve_gte_1000_usd_pct"))},
+          {label:"~30d, still trading >$100/24h", backgroundColor:"#9945ff",
+           data:S.launchpads.map(lp=>get(lp,"~30d (28-32d old)","still_trading_pct"))},
           {label:"~30d, reserve ≥ $10k", backgroundColor:"#5b21b6",
            data:S.launchpads.map(lp=>get(lp,"~30d (28-32d old)","reserve_gte_10000_usd_pct"))},
         ]
       },
       options:{responsive:true,
-        scales:{y:{title:{display:true,text:"% of cohort surviving"}}},
+        scales:{y:{title:{display:true,text:"% of indexed cohort"}}},
         plugins:{tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y}%`}}}}
     });
     let rows = `<tr><th>Launchpad</th><th>Cohort</th><th>Pools</th>
       <th>≥$1k</th><th>≥$10k</th><th>Still trading</th>
-      <th>Median reserve</th><th>Median 24h vol</th></tr>`;
+      <th>Median reserve</th><th>Median 24h vol</th><th>Fetched slice (UTC)</th></tr>`;
     for (const lp of S.launchpads) for (const c of (lp.cohorts||[])) {
       rows += `<tr><td>${lp.name}</td><td>${c.label}${c.truncated_at_page_cap?" *":""}</td>
         <td>${c.pool_count.toLocaleString()}</td>
@@ -201,11 +215,15 @@
         <td>${fmtPct(c.survival.reserve_gte_10000_usd_pct)}</td>
         <td>${fmtPct(c.still_trading_pct)}</td>
         <td>${fmt$(c.median_reserve_usd)}</td>
-        <td>${fmt$(c.median_volume_h24_usd)}</td></tr>`;
+        <td>${fmt$(c.median_volume_h24_usd)}</td>
+        <td>${c.fetched_created_range_utc ?
+          c.fetched_created_range_utc[0].slice(0,16).replace("T"," ") + " → " +
+          c.fetched_created_range_utc[1].slice(0,16).replace("T"," ") : "—"}</td></tr>`;
     }
     document.getElementById("cohort-table").innerHTML = rows +
-      `<tr><td colspan="8" style="text-align:left;color:var(--muted)">
-       * cohort hit the pagination cap; rates computed on the fetched subset.</td></tr>`;
+      `<tr><td colspan="9" style="text-align:left;color:var(--muted)">
+       * cohort hit the pagination cap; rates computed on the newest fetched
+       slice shown. All cohorts count indexed pools only.</td></tr>`;
   }
 
   // Scoreboard

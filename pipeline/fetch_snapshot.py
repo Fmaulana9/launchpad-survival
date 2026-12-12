@@ -73,7 +73,7 @@ COHORTS = [
 ]
 
 FREE_MAX_PAGES = 10       # free tier rejects deeper pages (HTTP 401)
-PRO_MAX_PAGES = 25        # 25 * 20 = 500 pools per cohort, truncation flagged
+PRO_MAX_PAGES = 50        # 50 * 20 = 1000 pools per cohort, truncation flagged
 SURVIVAL_THRESHOLDS_USD = [1000, 10000]
 
 
@@ -150,6 +150,23 @@ def median(values):
     return round(statistics.median(vals), 2) if vals else None
 
 
+def dedupe(pools):
+    """Drop duplicate pool addresses, keep first occurrence.
+
+    Returns (unique_pools, duplicates_removed). Pools without an address
+    are kept (cannot be matched)."""
+    seen, out, removed = set(), [], 0
+    for p in pools:
+        addr = p.get("address")
+        if addr and addr in seen:
+            removed += 1
+            continue
+        if addr:
+            seen.add(addr)
+        out.append(p)
+    return out, removed
+
+
 def bucket_stats(pools):
     out = []
     total_vol = sum(p["volume_h24_usd"] or 0 for p in pools)
@@ -212,6 +229,7 @@ def fetch_free(now):
             if len(data["data"]) < 20:
                 break
             time.sleep(2.2)  # free tier ~30 req/min
+        pools, _ = dedupe(pools)
         vols = [p["volume_h24_usd"] for p in pools if p["volume_h24_usd"] is not None]
         print(f"{name}: {len(pools)} pools from {pages} page(s)")
         launchpads.append(summarize_launchpad(dex_id, name, pools, {
@@ -253,12 +271,18 @@ def fetch_pro(now, api_key):
                 if page == PRO_MAX_PAGES:
                     truncated = True
                 time.sleep(0.6)
+            pools, dup_removed = dedupe(pools)
             n = len(pools)
+            created = sorted(p["pool_created_at"] for p in pools
+                             if p["pool_created_at"])
             cohorts.append({
                 "label": label,
                 "age_window_hours": [lo, hi],
                 "pool_count": n,
                 "truncated_at_page_cap": truncated,
+                "duplicates_removed": dup_removed,
+                "fetched_created_range_utc": (
+                    [created[0], created[-1]] if created else None),
                 "survival": {
                     f"reserve_gte_{t}_usd_pct": (
                         round(100 * sum(1 for p in pools
@@ -276,6 +300,7 @@ def fetch_pro(now, api_key):
             all_pools.extend(pools)
             print(f"{name} cohort {label}: {n} pools"
                   f"{' (truncated)' if truncated else ''}")
+        all_pools, _ = dedupe(all_pools)
         launchpads.append(summarize_launchpad(dex_id, name, all_pools,
                                               {"cohorts": cohorts}))
     return launchpads
@@ -287,22 +312,43 @@ def build_headlines(mode, launchpads):
     if not active:
         return headlines
     if mode == "coingecko-pro-megafilter-cohorts":
-        for lp in active:
+        # Reserve >= $1k is NOT the headline metric: bonding-curve pools
+        # report ~$1.3k median reserve at birth and keep it with zero
+        # volume, so that threshold mostly measures the curve's starting
+        # reserve. Still-trading and >= $10k are the survival signals.
+        for lp in launchpads:
             by_label = {c["label"]: c for c in lp.get("cohorts", [])}
             c7 = by_label.get("~7d (6-8d old)")
             c30 = by_label.get("~30d (28-32d old)")
             if c7 and c7["pool_count"]:
+                trunc = (", newest slice truncated at page cap"
+                         if c7["truncated_at_page_cap"] else "")
                 headlines.append(
-                    f"{lp['name']}: {c7['survival']['reserve_gte_1000_usd_pct']}% of pools "
-                    f"launched ~7 days ago still hold >= $1k liquidity "
-                    f"(n={c7['pool_count']}); "
-                    f"{c7['survival']['reserve_gte_10000_usd_pct']}% hold >= $10k.")
+                    f"{lp['name']} at ~7 days: only "
+                    f"{c7['still_trading_pct']}% of indexed pools still traded "
+                    f"> $100 in 24h, and "
+                    f"{c7['survival']['reserve_gte_10000_usd_pct']}% hold "
+                    f">= $10k reserve (n={c7['pool_count']}{trunc}).")
+            elif c7 is not None:
+                headlines.append(
+                    f"{lp['name']}: no indexed pools aged 6-8 days in "
+                    f"Megafilter at fetch time (n=0).")
             if c30 and c30["pool_count"]:
+                trunc = (", newest slice truncated at page cap"
+                         if c30["truncated_at_page_cap"] else "")
                 headlines.append(
                     f"{lp['name']} at ~30 days: "
-                    f"{c30['survival']['reserve_gte_1000_usd_pct']}% still hold >= $1k "
-                    f"(n={c30['pool_count']}), median reserve "
-                    f"${c30['median_reserve_usd']:,.0f}.")
+                    f"{c30['still_trading_pct']}% still trading > $100/24h, "
+                    f"{c30['survival']['reserve_gte_10000_usd_pct']}% hold "
+                    f">= $10k, median reserve "
+                    f"${c30['median_reserve_usd']:,.0f} "
+                    f"(n={c30['pool_count']}{trunc}).")
+        headlines.append(
+            "Reserve >= $1k is not survival on bonding-curve venues: median "
+            "reserve sits around $1.3k even for newborn and zero-volume "
+            "pools, so that threshold mostly measures the curve's starting "
+            "reserve. Still-trading share and >= $10k reserve are the "
+            "meaningful survival signals above.")
     else:
         ranked = sorted(
             [lp for lp in active
@@ -373,19 +419,40 @@ def main():
             "api": "CoinGecko Pro API",
             "endpoint": "GET https://pro-api.coingecko.com/api/v3/onchain/pools/megafilter",
             "network": NETWORK,
-            "filters": "networks=solana, dexes=<launchpad>, pool_created_hour_min/max per cohort",
+            "filters": "networks=solana, dexes=<launchpad>, pool_created_hour_min/max per cohort, sort=pool_created_at_desc",
         }
         limitations = [
+            "INDEXED POOLS ONLY: Megafilter returns pools CoinGecko still "
+            "indexes. Pools that died and dropped out of the index are not "
+            "counted, and the total number created in each window is not "
+            "reported by the endpoint, so survival here is survival among "
+            "indexed pools — an upper bound on true launch survival.",
+            "Selection strengthens with age: dead pools drop out of "
+            "the index over time, so a ~30d cohort can look more alive "
+            "than a ~7d cohort (e.g. still-trading share rising with age). "
+            "That is index attrition, not tokens coming back to life.",
             "Cohorts are cross-sectional: pools aged 6-8d / 28-32d today, "
-            "measured at their current reserve and 24h volume.",
-            f"Pagination capped at {PRO_MAX_PAGES} pages (500 pools) per cohort; "
-            "truncated cohorts are flagged and their survival rates are "
-            "computed on the fetched subset (newest first).",
-            "A token that graduated/migrated to another venue (e.g. pump.fun "
-            "-> PumpSwap) leaves its launchpad pool behind; the launchpad "
-            "pool's reserve then understates the token's total liquidity.",
+            "measured at their current reserve and 24h volume. They are "
+            "not the same pools tracked over time.",
+            f"Pagination capped at {PRO_MAX_PAGES} pages "
+            f"({PRO_MAX_PAGES * 20} pools) per cohort, sorted newest-first "
+            "(sort=pool_created_at_desc). A truncated cohort is therefore "
+            "the newest time slice of its age window, not the whole "
+            "window — for high-volume venues that slice can be minutes to "
+            "hours wide. Truncated cohorts are flagged, and each cohort "
+            "records the creation-time range actually fetched.",
+            "RESERVE FLOOR: bonding-curve pools report roughly $1.3k "
+            "median reserve at birth and keep it with zero trading volume, "
+            "so 'reserve >= $1k' mostly measures the curve's starting "
+            "reserve, not survival. Read still-trading share and "
+            "'>= $10k reserve' as the survival signals.",
+            "A token that graduated/migrated to another venue (e.g. "
+            "pump.fun -> PumpSwap) leaves its launchpad pool behind; the "
+            "launchpad pool's reserve then understates the token's total "
+            "liquidity.",
             "Reserve is the pool's total USD reserve as reported by "
-            "CoinGecko/GeckoTerminal at fetch time.",
+            "CoinGecko/GeckoTerminal at fetch time. Duplicate pool "
+            "addresses returned across pages are removed before counting.",
         ]
     else:
         mode = "geckoterminal-free-visible-sample"

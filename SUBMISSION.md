@@ -21,16 +21,25 @@ source. The pipeline queries the CoinGecko Pro API Pools Megafilter endpoint
 (`GET /onchain/pools/megafilter`, Analyst plan) with `networks=solana`,
 per-launchpad `dexes` filters (pump-fun, letsbonk-fun, raydium-launchlab,
 boop-fun, moonshot, bags-fm, meteora-dbc — ids verified against
-`/onchain/networks/solana/dexes`) and `pool_created_hour_min/max` age windows to
-pull complete launch cohorts at 0–2, ~7 and ~30 days old. From each pool's
-`pool_created_at`, `reserve_in_usd`, `volume_usd.h24` and `transactions.h24` it
-computes survival rates (share of cohort still holding ≥$1k / ≥$10k reserve,
-share still trading), median liquidity retention and volume decay by launchpad.
-Without a key it falls back to the public GeckoTerminal API (CoinGecko's
-onchain product, same pool schema) top-pools listing and clearly labels the
-result a visible sample rather than a cohort — the bundled 12 Dec 2026 snapshot
-(1,208 real pools) already shows Pump.fun's visible volume is 96.2% sub-24h
-pools while Moonshot's median visible pool is 8.5 days old.
+`/onchain/networks/solana/dexes`), `pool_created_hour_min/max` age windows and
+`sort=pool_created_at_desc` (so the 50-page / 1,000-pool cap takes the newest
+pools in each window, not the most trending) to pull launch cohorts at 0–2,
+~7 and ~30 days old, deduplicated by pool address. From each pool's
+`pool_created_at`, `reserve_in_usd`, `volume_usd.h24` and `transactions.h24`
+it computes still-trading share (> $100/24h), reserve survival (≥$1k / ≥$10k),
+median reserve and volume by launchpad, with n and truncation flagged.
+Megafilter only returns pools CoinGecko still indexes, so survival is measured
+among indexed pools — an upper bound, stated everywhere the numbers appear.
+Bundled snapshot (12 Dec 2026 10:24 UTC): at ~7 days only 0.21% of indexed
+Pump.fun pools still traded > $100/24h (n=966, newest slice truncated) and
+0.83% held ≥$10k reserve, while 61.59% held ≥$1k — median reserve sits ~$1.3k
+even for newborn/zero-volume bonding-curve pools, so ≥$1k mostly measures the
+curve's starting reserve, not survival. Meteora DBC 0.1% still trading
+(n=997, truncated), Raydium LaunchLab 1.91% (n=367), Moonshot 3.45% (n=29),
+letsbonk.fun and Bags.fm 0% (n=28 / n=91), Boop.fun no indexed pools (n=0).
+Without a key the pipeline falls back to the public GeckoTerminal API
+(CoinGecko's onchain product, same pool schema) top-pools listing and labels
+the result a visible sample rather than a cohort.
 
 ## Solana use
 
@@ -63,8 +72,10 @@ where graduation biases launchpad-pool reserves down).
 - **2:45–3:00 — Close.** Who it's for (trader/researcher picking a watchlist),
   repo link, @Kholismajid93.
 
-## Links (fill in before submitting)
+## Links
 
-- GitHub repo: _TBD (push pending)_
-- Demo video: _TBD_
-- Live dashboard: _TBD (static — can be hosted anywhere, or run from README)_
+- GitHub repo: https://github.com/Fmaulana9/launchpad-survival
+- Demo video: https://youtu.be/K90Z5FaUgyM (recorded from the earlier
+  free-tier visible-sample snapshot; the dashboard/repo now bundle the Pro
+  cohort snapshot above)
+- Live dashboard: static — open `index.html` from the repo, or run from README
