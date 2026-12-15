@@ -1,6 +1,6 @@
 {
   "project": "Launchpad Survival",
-  "generated_at": "2026-12-12T10:42:39.635190Z",
+  "generated_at": "2026-12-15T12:53:43.107120Z",
   "mode": "coingecko-pro-megafilter-cohorts",
   "source": {
     "api": "CoinGecko Pro API",
@@ -11,7 +11,7 @@
   "limitations": [
     "INDEXED POOLS ONLY: Megafilter returns pools CoinGecko still indexes. Pools that died and dropped out of the index are not counted, and the total number created in each window is not reported by the endpoint, so survival here is survival among indexed pools \u2014 an upper bound on true launch survival.",
     "Selection strengthens with age: dead pools drop out of the index over time, so a ~30d cohort can look more alive than a ~7d cohort (e.g. still-trading share rising with age). That is index attrition, not tokens coming back to life.",
-    "Cohorts are cross-sectional: pools aged ~1d / ~3d / ~7d / ~14d / ~30d today, measured at their current reserve and 24h volume. They are not the same pools tracked over time, so the decay curve compares different launch days, not one cohort aging Still-trading uses trailing 24h volume: for ~1d cohorts that window includes the launch frenzy, and for the 0-2d launch-window slice (newest pools can be minutes old) it is truncated by pool age \u2014 read the ~1d to ~3d drop as activity after launch day.",
+    "Cohorts are cross-sectional: pools aged ~1d / ~3d / ~7d / ~14d / ~30d today, measured at their current reserve and 24h volume. They are not the same pools tracked over time, so the decay curve compares different launch days, not one cohort aging. Still-trading uses trailing 24h volume: for ~1d cohorts that window includes the launch frenzy, and for the 0-2d launch-window slice (newest pools can be minutes old) it is truncated by pool age \u2014 read the ~1d to ~3d drop as activity after launch day.",
     "Pagination capped at 50 pages (1000 pools) per cohort, sorted newest-first (sort=pool_created_at_desc). A truncated cohort is therefore the newest time slice of its age window, not the whole window \u2014 for high-volume venues that slice can be minutes to hours wide. Truncated cohorts are flagged, and each cohort records the creation-time range actually fetched.",
     "RESERVE FLOOR: bonding-curve pools report roughly $1.3k median reserve at birth and keep it with zero trading volume, so 'reserve >= $1k' mostly measures the curve's starting reserve, not survival. Read still-trading share and '>= $10k reserve' as the survival signals.",
     "A token that graduated/migrated to another venue (e.g. pump.fun -> PumpSwap) leaves its launchpad pool behind; the launchpad pool's reserve then understates the token's total liquidity.",
@@ -30,195 +30,195 @@
     {
       "dex_id": "pump-fun",
       "name": "Pump.fun",
-      "sample_size": 5863,
-      "total_reserve_usd": 10004401.76,
-      "total_volume_h24_usd": 2588796.03,
-      "median_age_hours": 143.97,
-      "median_reserve_usd": 1324.05,
-      "volume_from_under_24h_pct": 94.8,
+      "sample_size": 5822,
+      "total_reserve_usd": 9125286.69,
+      "total_volume_h24_usd": 3208227.76,
+      "median_age_hours": 143.99,
+      "median_reserve_usd": 1285.24,
+      "volume_from_under_24h_pct": 93.1,
       "pools_older_than_7d": 2000,
       "oldest_visible_pool": {
-        "name": "huh / duh",
-        "address": "9J9McT9WcXvXdBae2CDGGzQaDDfFR1wTEUydGFakMsYF",
-        "pool_created_at": "2026-11-10T18:10:16Z",
-        "age_hours": 760.54,
-        "reserve_usd": 7158.7789,
+        "name": "DYC / TTWO",
+        "address": "4opmE6kwm5vdn9VUHvLseWmYghq7mQm9wJH4Rk2e5PwE",
+        "pool_created_at": "2026-11-14T13:00:51Z",
+        "age_hours": 743.88,
+        "reserve_usd": 2477.7612,
         "volume_h24_usd": 0.0,
-        "fdv_usd": 9281.6261253596,
+        "fdv_usd": 3331.344638,
         "tx_h24": 0
       },
       "age_buckets": [
         {
           "label": "<6h",
-          "count": 986,
-          "share_of_sample_pct": 16.8,
-          "volume_h24_usd": 1179428.54,
-          "volume_share_pct": 45.6,
-          "median_reserve_usd": 1288.8,
-          "median_volume_h24_usd": 123.42,
-          "total_reserve_usd": 1392805.63
+          "count": 960,
+          "share_of_sample_pct": 16.5,
+          "volume_h24_usd": 1047196.29,
+          "volume_share_pct": 32.6,
+          "median_reserve_usd": 1253.7,
+          "median_volume_h24_usd": 160.46,
+          "total_reserve_usd": 1308064.94
         },
         {
           "label": "6-24h",
-          "count": 952,
-          "share_of_sample_pct": 16.2,
-          "volume_h24_usd": 1275349.54,
-          "volume_share_pct": 49.3,
-          "median_reserve_usd": 1289.2,
-          "median_volume_h24_usd": 334.53,
-          "total_reserve_usd": 1197675.53
+          "count": 913,
+          "share_of_sample_pct": 15.7,
+          "volume_h24_usd": 1940470.87,
+          "volume_share_pct": 60.5,
+          "median_reserve_usd": 1241.88,
+          "median_volume_h24_usd": 292.91,
+          "total_reserve_usd": 1100428.45
         },
         {
           "label": "1-3d",
-          "count": 969,
-          "share_of_sample_pct": 16.5,
-          "volume_h24_usd": 7073.79,
-          "volume_share_pct": 0.3,
-          "median_reserve_usd": 1271.15,
+          "count": 972,
+          "share_of_sample_pct": 16.7,
+          "volume_h24_usd": 993.23,
+          "volume_share_pct": 0.0,
+          "median_reserve_usd": 1239.72,
           "median_volume_h24_usd": 0.0,
-          "total_reserve_usd": 1256898.84
+          "total_reserve_usd": 1224022.79
         },
         {
           "label": "3-7d",
-          "count": 956,
-          "share_of_sample_pct": 16.3,
-          "volume_h24_usd": 1152.27,
-          "volume_share_pct": 0.0,
-          "median_reserve_usd": 1330.24,
+          "count": 977,
+          "share_of_sample_pct": 16.8,
+          "volume_h24_usd": 15345.21,
+          "volume_share_pct": 0.5,
+          "median_reserve_usd": 1273.43,
           "median_volume_h24_usd": 0.0,
-          "total_reserve_usd": 1359809.83
+          "total_reserve_usd": 1318433.61
         },
         {
           "label": "7-14d",
-          "count": 527,
-          "share_of_sample_pct": 9.0,
-          "volume_h24_usd": 31749.53,
-          "volume_share_pct": 1.2,
-          "median_reserve_usd": 1399.7,
+          "count": 587,
+          "share_of_sample_pct": 10.1,
+          "volume_h24_usd": 46262.14,
+          "volume_share_pct": 1.4,
+          "median_reserve_usd": 1387.69,
           "median_volume_h24_usd": 0.0,
-          "total_reserve_usd": 1001237.03
+          "total_reserve_usd": 1068837.1
         },
         {
           "label": "14-30d",
-          "count": 1080,
-          "share_of_sample_pct": 18.4,
-          "volume_h24_usd": 73396.06,
-          "volume_share_pct": 2.8,
-          "median_reserve_usd": 1509.64,
+          "count": 1145,
+          "share_of_sample_pct": 19.7,
+          "volume_h24_usd": 147368.72,
+          "volume_share_pct": 4.6,
+          "median_reserve_usd": 2132.27,
           "median_volume_h24_usd": 0.0,
-          "total_reserve_usd": 2689554.27
+          "total_reserve_usd": 2529886.34
         },
         {
           "label": "30d+",
-          "count": 393,
-          "share_of_sample_pct": 6.7,
-          "volume_h24_usd": 20646.31,
-          "volume_share_pct": 0.8,
-          "median_reserve_usd": 1705.45,
+          "count": 268,
+          "share_of_sample_pct": 4.6,
+          "volume_h24_usd": 10591.3,
+          "volume_share_pct": 0.3,
+          "median_reserve_usd": 2338.27,
           "median_volume_h24_usd": 0.0,
-          "total_reserve_usd": 1106420.63
+          "total_reserve_usd": 575613.47
         }
       ],
       "top_pools": [
         {
-          "name": "puchi / SOL",
-          "address": "4jek4UWU4CdScHqW3ZgLqvuHQjbqLqb2uTWw8EGzrzvu",
-          "pool_created_at": "2026-12-11T14:23:34Z",
-          "age_hours": 20.32,
-          "reserve_usd": 1363.9163,
-          "volume_h24_usd": 114370.549735709,
-          "fdv_usd": 1722.466492962,
-          "tx_h24": 4980
+          "name": "INCOME / WBTC",
+          "address": "HoTrMw4kGq9PX6B2SwELxRAPxEuU9UEX87Q1wrerRwY2",
+          "pool_created_at": "2026-12-14T16:35:48Z",
+          "age_hours": 20.3,
+          "reserve_usd": 2639.8226,
+          "volume_h24_usd": 138783.055646545,
+          "fdv_usd": 3327.739727,
+          "tx_h24": 3115
         },
         {
-          "name": "SESAME / SOL",
-          "address": "BTr3tnbtmH7r7e5fUVUuJXHXfk2n7Vvnr7NLnpkjHNdE",
-          "pool_created_at": "2026-12-12T09:58:22Z",
-          "age_hours": 0.74,
+          "name": "Jesus / SOL",
+          "address": "8QbksaTrdQX9h8ajDjCtLb89AdRRH4yxnVPneiyBFN1A",
+          "pool_created_at": "2026-12-14T16:39:19Z",
+          "age_hours": 20.24,
           "reserve_usd": 0.0,
-          "volume_h24_usd": 73533.1178366027,
-          "fdv_usd": 22393.64332,
-          "tx_h24": 2423
+          "volume_h24_usd": 100864.97836781,
+          "fdv_usd": 19114.4737632965,
+          "tx_h24": 4427
         },
         {
-          "name": "XAI / SPCX",
-          "address": "6mTNuxryPbGtkaAzkfV19RSVnzhtdRJwGUhpun8zvzVd",
-          "pool_created_at": "2026-12-12T10:28:32Z",
-          "age_hours": 0.24,
-          "reserve_usd": 5843.7923,
-          "volume_h24_usd": 64988.962340942,
-          "fdv_usd": 10303.19866,
-          "tx_h24": 1635
+          "name": "Adele / SOL",
+          "address": "GkdmA9Aps4BRdHfwh1QRNcK8yYhrp4KyEsKMhD6x6YZK",
+          "pool_created_at": "2026-12-14T16:38:02Z",
+          "age_hours": 20.26,
+          "reserve_usd": 2509.7242,
+          "volume_h24_usd": 76771.7410847997,
+          "fdv_usd": 3814.8987270237,
+          "tx_h24": 2849
         },
         {
-          "name": "LEVEL / SOL",
-          "address": "Cgzs2i1dXN3mN7Ad1aFEQ3dGZTHcHYCoFFaaXPGPTcCb",
-          "pool_created_at": "2026-12-12T10:07:02Z",
-          "age_hours": 0.59,
+          "name": "unmet / SOL",
+          "address": "3iAdj5s9bN4ASGfAEpaHkryS2oUeaG4vjBpiX6nbQm3w",
+          "pool_created_at": "2026-12-14T16:44:46Z",
+          "age_hours": 20.15,
           "reserve_usd": 0.0,
-          "volume_h24_usd": 56059.298185501,
-          "fdv_usd": 23614.84513,
-          "tx_h24": 2300
+          "volume_h24_usd": 74158.1001370978,
+          "fdv_usd": 19455.656971426,
+          "tx_h24": 2557
         },
         {
-          "name": "MemeMovie / SOL",
-          "address": "5EPQckwsHyL5yZJwSvsgyty5Ju6yQQjorgPU1UdpG4gW",
-          "pool_created_at": "2026-12-11T14:30:37Z",
-          "age_hours": 20.2,
-          "reserve_usd": 1320.6746,
-          "volume_h24_usd": 39979.1278179332,
-          "fdv_usd": 1650.209957,
-          "tx_h24": 1778
+          "name": "BRIT / SOL",
+          "address": "B3XKwEkCxwMKtSFee8u5jzJsWVRy73kdbPPv8xruzNVo",
+          "pool_created_at": "2026-12-14T16:28:41Z",
+          "age_hours": 20.42,
+          "reserve_usd": 1295.9611,
+          "volume_h24_usd": 73137.133621978,
+          "fdv_usd": 1631.331033,
+          "tx_h24": 2565
         },
         {
-          "name": "XAI / SPCX",
-          "address": "FSEbcu6sogKvP2LUfTMHH6zb6zXdATCFjKB94yxmYFes",
-          "pool_created_at": "2026-12-12T10:22:07Z",
-          "age_hours": 0.34,
-          "reserve_usd": 2606.8057,
-          "volume_h24_usd": 38331.0718420225,
-          "fdv_usd": 3293.072401,
-          "tx_h24": 1095
-        },
-        {
-          "name": "Rentcoin / SOL",
-          "address": "6Lb9dHfudvBtJnBCaV2HDeg2Az57cARJYCRrQc5dwZEB",
-          "pool_created_at": "2026-12-11T14:18:51Z",
-          "age_hours": 20.4,
-          "reserve_usd": 1315.6658,
-          "volume_h24_usd": 37653.451967271,
-          "fdv_usd": 1651.3707439716,
-          "tx_h24": 1566
-        },
-        {
-          "name": "Oyakata / SOL",
-          "address": "8zC7atLiMzznJ2t76aEyGqJxLers5GZeb638GMJPXitQ",
-          "pool_created_at": "2026-12-12T10:11:31Z",
-          "age_hours": 0.52,
-          "reserve_usd": 1571.9602,
-          "volume_h24_usd": 36711.5061060459,
-          "fdv_usd": 2008.5653831945,
-          "tx_h24": 1473
-        },
-        {
-          "name": "PO / SOL",
-          "address": "BDaZAfsFQCbow6QbcdE3iSKwz8te39fk48S33rDVnzzD",
-          "pool_created_at": "2026-12-11T14:38:14Z",
-          "age_hours": 20.07,
+          "name": "SI / SOL",
+          "address": "4rEVeLnBZ1faXUaxwEZ2UPTMxRzT5Yk9RNqpnM3uRyz1",
+          "pool_created_at": "2026-12-15T12:18:40Z",
+          "age_hours": 0.58,
           "reserve_usd": 0.0,
-          "volume_h24_usd": 36662.7394916586,
-          "fdv_usd": 17551.0465849524,
-          "tx_h24": 1319
+          "volume_h24_usd": 69181.0181897354,
+          "fdv_usd": 21035.48747,
+          "tx_h24": 3304
         },
         {
-          "name": "Oyakata / SOL",
-          "address": "ARcsghiN3ezAPdxw4d2wtbc8vL8dFKitsu4GG3XSzCyz",
-          "pool_created_at": "2026-12-12T10:11:41Z",
-          "age_hours": 0.52,
+          "name": "FRT / WBTC",
+          "address": "8xEqNhghYUYYET8oh9NukgjWqs5rNLweVtoDXdpYisBo",
+          "pool_created_at": "2026-12-14T16:29:19Z",
+          "age_hours": 20.41,
+          "reserve_usd": 5341.3365,
+          "volume_h24_usd": 66557.073090866,
+          "fdv_usd": 8761.88954,
+          "tx_h24": 1817
+        },
+        {
+          "name": "GREEN / SOL",
+          "address": "EYjkWY3YBKHwGpzHo9mEYUG3te5L2NW8KKz1Tic3EvsL",
+          "pool_created_at": "2026-12-14T16:41:11Z",
+          "age_hours": 20.21,
+          "reserve_usd": 1282.2849,
+          "volume_h24_usd": 56951.9165747143,
+          "fdv_usd": 1608.129101108,
+          "tx_h24": 1813
+        },
+        {
+          "name": "CONDUIT / SOL",
+          "address": "4LMCZpfwqL3VqwdbKDAatr9y2TVWTgA4NZxy9ycsxaov",
+          "pool_created_at": "2026-12-14T16:44:18Z",
+          "age_hours": 20.16,
           "reserve_usd": 0.0,
-          "volume_h24_usd": 35351.5517660052,
-          "fdv_usd": 21282.0320738161,
-          "tx_h24": 842
+          "volume_h24_usd": 52350.3655784898,
+          "fdv_usd": 22195.206910024,
+          "tx_h24": 1534
+        },
+        {
+          "name": "max / SOL",
+          "address": "84Js34S9dRyLmmCZ98AR6348ccdPHbCA4nLD1rnjxrNu",
+          "pool_created_at": "2026-12-15T12:32:38Z",
+          "age_hours": 0.35,
+          "reserve_usd": 4016.1307,
+          "volume_h24_usd": 52078.676643561,
+          "fdv_usd": 8630.565252,
+          "tx_h24": 2189
         }
       ],
       "cohorts": [
@@ -228,20 +228,20 @@
             0,
             48
           ],
-          "pool_count": 986,
+          "pool_count": 960,
           "truncated_at_page_cap": true,
-          "duplicates_removed": 14,
+          "duplicates_removed": 40,
           "fetched_created_range_utc": [
-            "2026-12-12T09:57:01Z",
-            "2026-12-12T10:42:33Z"
+            "2026-12-15T12:16:23Z",
+            "2026-12-15T12:53:38Z"
           ],
           "survival": {
-            "reserve_gte_1000_usd_pct": 63.39,
-            "reserve_gte_10000_usd_pct": 0.91
+            "reserve_gte_1000_usd_pct": 59.79,
+            "reserve_gte_10000_usd_pct": 0.73
           },
-          "still_trading_pct": 55.38,
-          "median_reserve_usd": 1288.8,
-          "median_volume_h24_usd": 123.42
+          "still_trading_pct": 59.69,
+          "median_reserve_usd": 1253.7,
+          "median_volume_h24_usd": 160.46
         },
         {
           "label": "~1d (20-28h old)",
@@ -249,20 +249,20 @@
             20,
             28
           ],
-          "pool_count": 952,
+          "pool_count": 913,
           "truncated_at_page_cap": true,
-          "duplicates_removed": 48,
+          "duplicates_removed": 87,
           "fetched_created_range_utc": [
-            "2026-12-11T14:18:39Z",
-            "2026-12-11T14:42:59Z"
+            "2026-12-14T16:28:30Z",
+            "2026-12-14T16:54:03Z"
           ],
           "survival": {
-            "reserve_gte_1000_usd_pct": 58.72,
-            "reserve_gte_10000_usd_pct": 0.53
+            "reserve_gte_1000_usd_pct": 65.39,
+            "reserve_gte_10000_usd_pct": 0.11
           },
-          "still_trading_pct": 80.25,
-          "median_reserve_usd": 1289.2,
-          "median_volume_h24_usd": 334.53
+          "still_trading_pct": 71.19,
+          "median_reserve_usd": 1241.88,
+          "median_volume_h24_usd": 292.91
         },
         {
           "label": "~3d (60-84h old)",
@@ -270,19 +270,19 @@
             60,
             84
           ],
-          "pool_count": 969,
+          "pool_count": 972,
           "truncated_at_page_cap": true,
-          "duplicates_removed": 31,
+          "duplicates_removed": 28,
           "fetched_created_range_utc": [
-            "2026-12-09T22:19:39Z",
-            "2026-12-09T22:44:00Z"
+            "2026-12-13T00:26:37Z",
+            "2026-12-13T00:56:00Z"
           ],
           "survival": {
-            "reserve_gte_1000_usd_pct": 67.08,
-            "reserve_gte_10000_usd_pct": 0.72
+            "reserve_gte_1000_usd_pct": 62.55,
+            "reserve_gte_10000_usd_pct": 0.31
           },
-          "still_trading_pct": 0.83,
-          "median_reserve_usd": 1271.15,
+          "still_trading_pct": 0.31,
+          "median_reserve_usd": 1239.72,
           "median_volume_h24_usd": 0.0
         },
         {
@@ -291,19 +291,19 @@
             144,
             192
           ],
-          "pool_count": 956,
+          "pool_count": 977,
           "truncated_at_page_cap": true,
-          "duplicates_removed": 44,
+          "duplicates_removed": 23,
           "fetched_created_range_utc": [
-            "2026-12-06T10:00:58Z",
-            "2026-12-06T10:45:59Z"
+            "2026-12-09T12:15:08Z",
+            "2026-12-09T12:57:00Z"
           ],
           "survival": {
-            "reserve_gte_1000_usd_pct": 63.28,
-            "reserve_gte_10000_usd_pct": 0.63
+            "reserve_gte_1000_usd_pct": 61.41,
+            "reserve_gte_10000_usd_pct": 0.92
           },
-          "still_trading_pct": 0.21,
-          "median_reserve_usd": 1330.24,
+          "still_trading_pct": 0.31,
+          "median_reserve_usd": 1273.43,
           "median_volume_h24_usd": 0.0
         },
         {
@@ -316,15 +316,15 @@
           "truncated_at_page_cap": true,
           "duplicates_removed": 0,
           "fetched_created_range_utc": [
-            "2026-11-27T12:58:03Z",
-            "2026-11-29T10:43:22Z"
+            "2026-11-30T18:11:32Z",
+            "2026-12-02T12:57:03Z"
           ],
           "survival": {
-            "reserve_gte_1000_usd_pct": 92.4,
-            "reserve_gte_10000_usd_pct": 0.7
+            "reserve_gte_1000_usd_pct": 93.5,
+            "reserve_gte_10000_usd_pct": 0.6
           },
-          "still_trading_pct": 6.1,
-          "median_reserve_usd": 1399.54,
+          "still_trading_pct": 4.6,
+          "median_reserve_usd": 1387.57,
           "median_volume_h24_usd": 0.0
         },
         {
@@ -337,15 +337,15 @@
           "truncated_at_page_cap": true,
           "duplicates_removed": 0,
           "fetched_created_range_utc": [
-            "2026-11-10T18:10:16Z",
-            "2026-11-14T10:47:34Z"
+            "2026-11-14T13:00:51Z",
+            "2026-11-17T12:58:32Z"
           ],
           "survival": {
-            "reserve_gte_1000_usd_pct": 91.4,
-            "reserve_gte_10000_usd_pct": 3.1
+            "reserve_gte_1000_usd_pct": 95.2,
+            "reserve_gte_10000_usd_pct": 1.0
           },
-          "still_trading_pct": 9.0,
-          "median_reserve_usd": 1706.37,
+          "still_trading_pct": 5.0,
+          "median_reserve_usd": 2318.54,
           "median_volume_h24_usd": 0.0
         }
       ]
@@ -353,73 +353,73 @@
     {
       "dex_id": "letsbonk-fun",
       "name": "letsbonk.fun",
-      "sample_size": 140,
-      "total_reserve_usd": 267302.75,
-      "total_volume_h24_usd": 75469.34,
-      "median_age_hours": 46.2,
-      "median_reserve_usd": 1890.9,
-      "volume_from_under_24h_pct": 99.5,
-      "pools_older_than_7d": 6,
+      "sample_size": 88,
+      "total_reserve_usd": 174838.89,
+      "total_volume_h24_usd": 37326.01,
+      "median_age_hours": 156.46,
+      "median_reserve_usd": 1881.31,
+      "volume_from_under_24h_pct": 100.0,
+      "pools_older_than_7d": 11,
       "oldest_visible_pool": {
-        "name": "XBT / WBTC",
-        "address": "AzQqWYJTWf6u7DLpuVW9Gsv7xwVDfU99tFHp8MiAEATh",
-        "pool_created_at": "2026-11-28T20:22:11Z",
-        "age_hours": 326.34,
-        "reserve_usd": 1706.797,
+        "name": "BI / Bonk",
+        "address": "GumPgF9WMRWpVJ2TXmN4rw9bj3Gf53kJ3tHiFqnRcei9",
+        "pool_created_at": "2026-12-01T15:06:29Z",
+        "age_hours": 333.79,
+        "reserve_usd": 1923.4595,
         "volume_h24_usd": 0.0,
-        "fdv_usd": 1741.0406411993,
+        "fdv_usd": 1935.175343,
         "tx_h24": 0
       },
       "age_buckets": [
         {
           "label": "<6h",
-          "count": 3,
-          "share_of_sample_pct": 2.1,
-          "volume_h24_usd": 203.67,
-          "volume_share_pct": 0.3,
-          "median_reserve_usd": 1602.42,
-          "median_volume_h24_usd": 7.06,
-          "total_reserve_usd": 4806.73
+          "count": 0,
+          "share_of_sample_pct": 0.0,
+          "volume_h24_usd": 0,
+          "volume_share_pct": 0.0,
+          "median_reserve_usd": null,
+          "median_volume_h24_usd": null,
+          "total_reserve_usd": 0
         },
         {
           "label": "6-24h",
-          "count": 26,
-          "share_of_sample_pct": 18.6,
-          "volume_h24_usd": 74923.12,
-          "volume_share_pct": 99.3,
-          "median_reserve_usd": 2088.9,
-          "median_volume_h24_usd": 1511.16,
-          "total_reserve_usd": 50912.82
+          "count": 21,
+          "share_of_sample_pct": 23.9,
+          "volume_h24_usd": 37321.13,
+          "volume_share_pct": 100.0,
+          "median_reserve_usd": 2012.1,
+          "median_volume_h24_usd": 919.86,
+          "total_reserve_usd": 40915.06
         },
         {
           "label": "1-3d",
-          "count": 73,
-          "share_of_sample_pct": 52.1,
-          "volume_h24_usd": 340.55,
-          "volume_share_pct": 0.5,
-          "median_reserve_usd": 1968.8,
+          "count": 11,
+          "share_of_sample_pct": 12.5,
+          "volume_h24_usd": 0.11,
+          "volume_share_pct": 0.0,
+          "median_reserve_usd": 2011.01,
           "median_volume_h24_usd": 0.0,
-          "total_reserve_usd": 143492.43
+          "total_reserve_usd": 23705.15
         },
         {
           "label": "3-7d",
-          "count": 32,
-          "share_of_sample_pct": 22.9,
-          "volume_h24_usd": 2.01,
+          "count": 45,
+          "share_of_sample_pct": 51.1,
+          "volume_h24_usd": 4.66,
           "volume_share_pct": 0.0,
-          "median_reserve_usd": 1661.22,
+          "median_reserve_usd": 1763.24,
           "median_volume_h24_usd": 0.0,
-          "total_reserve_usd": 57423.99
+          "total_reserve_usd": 88239.2
         },
         {
           "label": "7-14d",
-          "count": 6,
-          "share_of_sample_pct": 4.3,
-          "volume_h24_usd": 0,
+          "count": 11,
+          "share_of_sample_pct": 12.5,
+          "volume_h24_usd": 0.1,
           "volume_share_pct": 0.0,
-          "median_reserve_usd": 1711.95,
+          "median_reserve_usd": 1993.01,
           "median_volume_h24_usd": 0.0,
-          "total_reserve_usd": 10666.77
+          "total_reserve_usd": 21979.47
         },
         {
           "label": "14-30d",
@@ -444,104 +444,104 @@
       ],
       "top_pools": [
         {
-          "name": "FOOLCOIN / WBTC",
-          "address": "AyHssbuWaBV6rvNjabXq8HmzoorkBApZFwrhZeQHeNjx",
-          "pool_created_at": "2026-12-11T18:22:17Z",
-          "age_hours": 16.34,
-          "reserve_usd": 1817.1448,
-          "volume_h24_usd": 17345.1883047959,
-          "fdv_usd": 1712.170481561,
-          "tx_h24": 453
+          "name": "RUNES / WBTC",
+          "address": "CLudqn7pagGW7NzSPA5ZgBmx9XMXxWPx8vdv9xSC9Qoe",
+          "pool_created_at": "2026-12-14T18:15:34Z",
+          "age_hours": 18.64,
+          "reserve_usd": 2264.5714,
+          "volume_h24_usd": 11496.4957354021,
+          "fdv_usd": 2210.7342915,
+          "tx_h24": 298
         },
         {
-          "name": "FOOLCOIN / WBTC",
-          "address": "9sp5vSAFoGaRBiHyZyC1N45WHbn5JcLKv4xjshYXWCLU",
-          "pool_created_at": "2026-12-11T18:21:58Z",
-          "age_hours": 16.34,
-          "reserve_usd": 2091.1959,
-          "volume_h24_usd": 12965.7803553497,
-          "fdv_usd": 2044.772257554,
-          "tx_h24": 440
+          "name": "RUNES / WBTC",
+          "address": "6S4yQtHQPXhd9TY4XRPuMx4f4iGbYtJ5Wa5mfRqYxYrd",
+          "pool_created_at": "2026-12-14T21:46:06Z",
+          "age_hours": 15.13,
+          "reserve_usd": 2255.989,
+          "volume_h24_usd": 5540.8827875515,
+          "fdv_usd": 2269.7287221,
+          "tx_h24": 128
         },
         {
-          "name": "FOOLCOIN / WBTC",
-          "address": "BZ7xfCyUGkPwDeTXdevY6zzafYZZYjmD2fPQtcmrFwEm",
-          "pool_created_at": "2026-12-11T18:22:08Z",
-          "age_hours": 16.34,
-          "reserve_usd": 2091.7945,
-          "volume_h24_usd": 5606.915242431,
-          "fdv_usd": 2035.4242,
-          "tx_h24": 73
+          "name": "Hareye / SOL",
+          "address": "FizkKxSraYbngKJmegGm46xiGYG9YyF3SXXeGi6frb3A",
+          "pool_created_at": "2026-12-14T17:43:35Z",
+          "age_hours": 19.17,
+          "reserve_usd": 1594.4702,
+          "volume_h24_usd": 3062.5757051422,
+          "fdv_usd": 1617.903764,
+          "tx_h24": 52
         },
         {
-          "name": "memecoin / Bonk",
-          "address": "9ucgk73G6sxrLv1eRZ6AwDSzxhb9FMXSdecihFzDfZ8W",
-          "pool_created_at": "2026-12-11T18:07:08Z",
-          "age_hours": 16.59,
-          "reserve_usd": 2102.4709,
-          "volume_h24_usd": 4818.1867368603,
-          "fdv_usd": 2053.65926,
-          "tx_h24": 90
+          "name": "CHEEMS / SOL",
+          "address": "F1rYhc5bo1X8VCd8GJiYVXK1CiAJxaFxgQG9z1Dtro86",
+          "pool_created_at": "2026-12-14T21:18:12Z",
+          "age_hours": 15.59,
+          "reserve_usd": 2387.194,
+          "volume_h24_usd": 2669.5918526006,
+          "fdv_usd": 2404.215855,
+          "tx_h24": 36
         },
         {
-          "name": "FLC / SOL",
-          "address": "43e9Zta965Pz4B9Qh8yvBa5BVf5NUnd3vdMChqFK2vTK",
-          "pool_created_at": "2026-12-11T18:23:05Z",
-          "age_hours": 16.33,
-          "reserve_usd": 2497.658,
-          "volume_h24_usd": 4701.0735343163,
-          "fdv_usd": 2405.105019,
-          "tx_h24": 122
+          "name": "BC / NVDA",
+          "address": "FAScxTebDosmzSRDpZf3yv4BY9HiiuoBqk44Rzr2yf2e",
+          "pool_created_at": "2026-12-14T17:24:31Z",
+          "age_hours": 19.49,
+          "reserve_usd": 2028.0579,
+          "volume_h24_usd": 2298.986626701,
+          "fdv_usd": 2053.323556,
+          "tx_h24": 54
         },
         {
-          "name": "FOOL / SOL",
-          "address": "92T1T2AERFpvLBKDSrnngj7531GyXemSzvj1uGJeK5YX",
-          "pool_created_at": "2026-12-11T18:23:28Z",
-          "age_hours": 16.32,
-          "reserve_usd": 1049.6517,
-          "volume_h24_usd": 3989.3230359435,
-          "fdv_usd": 1014.63426918,
-          "tx_h24": 91
+          "name": "VVB / Bonk",
+          "address": "FbqEs9jSGnyYMAqxs4525FuQz4zKdttC9AMSd58k1Rwv",
+          "pool_created_at": "2026-12-14T17:00:04Z",
+          "age_hours": 19.89,
+          "reserve_usd": 1554.953,
+          "volume_h24_usd": 1695.0799344254,
+          "fdv_usd": 1575.36622509,
+          "tx_h24": 4
         },
         {
-          "name": "Runner / Bonk",
-          "address": "J5oeFQS11fWvZiqYPmx5oZGhcwMThe5dgcZ5GTM7kY9m",
-          "pool_created_at": "2026-12-11T22:29:01Z",
-          "age_hours": 12.23,
-          "reserve_usd": 2086.6046,
-          "volume_h24_usd": 3295.3924834368,
-          "fdv_usd": 2045.336125,
-          "tx_h24": 65
+          "name": "BC / NVDA",
+          "address": "3RLHbQhE4CRhWsRQ1w8q8QYLJ8a4yNqS9JKVhndgJkor",
+          "pool_created_at": "2026-12-14T17:25:13Z",
+          "age_hours": 19.48,
+          "reserve_usd": 2012.1016,
+          "volume_h24_usd": 1691.010719265,
+          "fdv_usd": 2074.146175,
+          "tx_h24": 36
         },
         {
-          "name": "FOOL / WBTC",
-          "address": "Dq1ika425RBLErmHYgjv6EfwP94Wc6yyw7fBggzntDKT",
-          "pool_created_at": "2026-12-11T18:23:14Z",
-          "age_hours": 16.32,
-          "reserve_usd": 1683.4262,
-          "volume_h24_usd": 3103.9285075161,
-          "fdv_usd": 1641.213673,
-          "tx_h24": 37
+          "name": "QPM / WBTC",
+          "address": "4JCG7AnZnGBQDzbW88j1L7nZtTFXXbY6s1DXTpFCU3e4",
+          "pool_created_at": "2026-12-14T21:49:40Z",
+          "age_hours": 15.07,
+          "reserve_usd": 2258.2004,
+          "volume_h24_usd": 1555.3098509381,
+          "fdv_usd": 2281.3468608,
+          "tx_h24": 28
         },
         {
-          "name": "FOOL / WBTC",
-          "address": "7KgWXgExJYNNA9qFvKHxHasqvfUX6NzZ593JGmUJ9LEb",
-          "pool_created_at": "2026-12-11T16:29:34Z",
-          "age_hours": 18.22,
-          "reserve_usd": 1604.9978,
-          "volume_h24_usd": 2635.5107615977,
-          "fdv_usd": 1570.935611,
-          "tx_h24": 70
+          "name": "RUNES / WBTC",
+          "address": "4v1aZAmhnwiPX4XoxUskaZA7FDcqT2JYHZXidiE2Y2N5",
+          "pool_created_at": "2026-12-14T21:48:08Z",
+          "age_hours": 15.09,
+          "reserve_usd": 2234.5462,
+          "volume_h24_usd": 1512.1503859007,
+          "fdv_usd": 2255.6758749,
+          "tx_h24": 30
         },
         {
-          "name": "BODL / SOL",
-          "address": "J2ZdHFjbSYoHFEEWMKzA3zGXFR7bXu4DDQb4Cu5gmYy3",
-          "pool_created_at": "2026-12-11T13:34:37Z",
-          "age_hours": 21.13,
-          "reserve_usd": 2430.0131,
-          "volume_h24_usd": 2283.3728196902,
-          "fdv_usd": 2392.908776,
-          "tx_h24": 24
+          "name": "Victor / Bonk",
+          "address": "A6MnZk6gHGutjV8PnpkZMTDAyQ38rAFstZsYMbL5dDY8",
+          "pool_created_at": "2026-12-14T17:00:10Z",
+          "age_hours": 19.89,
+          "reserve_usd": 1552.9721,
+          "volume_h24_usd": 1273.9082403289,
+          "fdv_usd": 1581.27708879,
+          "tx_h24": 15
         }
       ],
       "cohorts": [
@@ -551,20 +551,20 @@
             0,
             48
           ],
-          "pool_count": 71,
+          "pool_count": 25,
           "truncated_at_page_cap": false,
           "duplicates_removed": 0,
           "fetched_created_range_utc": [
-            "2026-12-10T11:08:05Z",
-            "2026-12-12T10:27:38Z"
+            "2026-12-13T15:46:39Z",
+            "2026-12-14T22:59:25Z"
           ],
           "survival": {
-            "reserve_gte_1000_usd_pct": 98.59,
+            "reserve_gte_1000_usd_pct": 100.0,
             "reserve_gte_10000_usd_pct": 0.0
           },
-          "still_trading_pct": 36.62,
-          "median_reserve_usd": 2086.6,
-          "median_volume_h24_usd": 0.0
+          "still_trading_pct": 64.0,
+          "median_reserve_usd": 1990.13,
+          "median_volume_h24_usd": 868.11
         },
         {
           "label": "~1d (20-28h old)",
@@ -572,20 +572,20 @@
             20,
             28
           ],
-          "pool_count": 5,
+          "pool_count": 6,
           "truncated_at_page_cap": false,
           "duplicates_removed": 0,
           "fetched_created_range_utc": [
-            "2026-12-11T07:37:08Z",
-            "2026-12-11T13:37:37Z"
+            "2026-12-14T09:28:47Z",
+            "2026-12-14T17:00:10Z"
           ],
           "survival": {
             "reserve_gte_1000_usd_pct": 100.0,
             "reserve_gte_10000_usd_pct": 0.0
           },
-          "still_trading_pct": 40.0,
-          "median_reserve_usd": 2430.01,
-          "median_volume_h24_usd": 0.0
+          "still_trading_pct": 66.67,
+          "median_reserve_usd": 1853.08,
+          "median_volume_h24_usd": 880.65
         },
         {
           "label": "~3d (60-84h old)",
@@ -593,19 +593,19 @@
             60,
             84
           ],
-          "pool_count": 40,
+          "pool_count": 13,
           "truncated_at_page_cap": false,
           "duplicates_removed": 0,
           "fetched_created_range_utc": [
-            "2026-12-08T23:39:07Z",
-            "2026-12-09T22:41:45Z"
+            "2026-12-12T01:49:03Z",
+            "2026-12-12T22:19:41Z"
           ],
           "survival": {
             "reserve_gte_1000_usd_pct": 100.0,
             "reserve_gte_10000_usd_pct": 0.0
           },
-          "still_trading_pct": 2.5,
-          "median_reserve_usd": 1763.67,
+          "still_trading_pct": 0.0,
+          "median_reserve_usd": 1674.5,
           "median_volume_h24_usd": 0.0
         },
         {
@@ -614,19 +614,19 @@
             144,
             192
           ],
-          "pool_count": 28,
+          "pool_count": 40,
           "truncated_at_page_cap": false,
           "duplicates_removed": 0,
           "fetched_created_range_utc": [
-            "2026-12-04T14:32:00Z",
-            "2026-12-06T07:43:55Z"
+            "2026-12-08T01:10:54Z",
+            "2026-12-09T06:59:05Z"
           ],
           "survival": {
-            "reserve_gte_1000_usd_pct": 96.43,
+            "reserve_gte_1000_usd_pct": 100.0,
             "reserve_gte_10000_usd_pct": 0.0
           },
           "still_trading_pct": 0.0,
-          "median_reserve_usd": 1704.59,
+          "median_reserve_usd": 1822.89,
           "median_volume_h24_usd": 0.0
         },
         {
@@ -635,19 +635,19 @@
             312,
             360
           ],
-          "pool_count": 1,
+          "pool_count": 10,
           "truncated_at_page_cap": false,
           "duplicates_removed": 0,
           "fetched_created_range_utc": [
-            "2026-11-28T20:22:11Z",
-            "2026-11-28T20:22:11Z"
+            "2026-12-01T15:06:29Z",
+            "2026-12-02T05:14:22Z"
           ],
           "survival": {
             "reserve_gte_1000_usd_pct": 100.0,
             "reserve_gte_10000_usd_pct": 0.0
           },
           "still_trading_pct": 0.0,
-          "median_reserve_usd": 1706.8,
+          "median_reserve_usd": 1958.24,
           "median_volume_h24_usd": 0.0
         },
         {
@@ -673,195 +673,195 @@
     {
       "dex_id": "raydium-launchlab",
       "name": "Raydium LaunchLab",
-      "sample_size": 1849,
-      "total_reserve_usd": 3468666.05,
-      "total_volume_h24_usd": 1615277.41,
-      "median_age_hours": 40.53,
-      "median_reserve_usd": 1615.83,
-      "volume_from_under_24h_pct": 97.0,
-      "pools_older_than_7d": 106,
+      "sample_size": 2194,
+      "total_reserve_usd": 5091880.58,
+      "total_volume_h24_usd": 2286853.67,
+      "median_age_hours": 62.97,
+      "median_reserve_usd": 1576.76,
+      "volume_from_under_24h_pct": 97.7,
+      "pools_older_than_7d": 171,
       "oldest_visible_pool": {
-        "name": "COOK / SOL",
-        "address": "BUqT981Nwp5y15aTEag4o31ivgCypr8Syod82RT9TkwS",
-        "pool_created_at": "2026-11-10T11:22:27Z",
-        "age_hours": 767.34,
-        "reserve_usd": 1726.8285,
+        "name": "DCAT / SOL",
+        "address": "2rEtHkfZbeLFxFusXwVK2sZmGKEzvEZ8Tj2rSHRFwRfQ",
+        "pool_created_at": "2026-11-13T15:26:41Z",
+        "age_hours": 765.45,
+        "reserve_usd": 2550.9835,
         "volume_h24_usd": 0.0,
-        "fdv_usd": 1671.5995215765,
+        "fdv_usd": 2845.094579,
         "tx_h24": 0
       },
       "age_buckets": [
         {
           "label": "<6h",
-          "count": 59,
-          "share_of_sample_pct": 3.2,
-          "volume_h24_usd": 112667.11,
-          "volume_share_pct": 7.0,
-          "median_reserve_usd": 1626.4,
-          "median_volume_h24_usd": 488.26,
-          "total_reserve_usd": 107393.94
+          "count": 64,
+          "share_of_sample_pct": 2.9,
+          "volume_h24_usd": 50386.3,
+          "volume_share_pct": 2.2,
+          "median_reserve_usd": 1537.23,
+          "median_volume_h24_usd": 290.7,
+          "total_reserve_usd": 89268.7
         },
         {
           "label": "6-24h",
-          "count": 525,
-          "share_of_sample_pct": 28.4,
-          "volume_h24_usd": 1454560.31,
-          "volume_share_pct": 90.1,
-          "median_reserve_usd": 1613.95,
-          "median_volume_h24_usd": 757.66,
-          "total_reserve_usd": 826319.31
+          "count": 617,
+          "share_of_sample_pct": 28.1,
+          "volume_h24_usd": 2183504.55,
+          "volume_share_pct": 95.5,
+          "median_reserve_usd": 1572.2,
+          "median_volume_h24_usd": 1047.3,
+          "total_reserve_usd": 1252828.18
         },
         {
           "label": "1-3d",
-          "count": 714,
-          "share_of_sample_pct": 38.6,
-          "volume_h24_usd": 20687.5,
-          "volume_share_pct": 1.3,
-          "median_reserve_usd": 1597.85,
+          "count": 726,
+          "share_of_sample_pct": 33.1,
+          "volume_h24_usd": 51145.46,
+          "volume_share_pct": 2.2,
+          "median_reserve_usd": 1561.4,
           "median_volume_h24_usd": 0.0,
-          "total_reserve_usd": 1144207.47
+          "total_reserve_usd": 1257451.23
         },
         {
           "label": "3-7d",
-          "count": 445,
-          "share_of_sample_pct": 24.1,
-          "volume_h24_usd": 2654.67,
-          "volume_share_pct": 0.2,
-          "median_reserve_usd": 1634.86,
+          "count": 616,
+          "share_of_sample_pct": 28.1,
+          "volume_h24_usd": 951.01,
+          "volume_share_pct": 0.0,
+          "median_reserve_usd": 1614.0,
           "median_volume_h24_usd": 0.0,
-          "total_reserve_usd": 914633.82
+          "total_reserve_usd": 992514.89
         },
         {
           "label": "7-14d",
-          "count": 66,
-          "share_of_sample_pct": 3.6,
-          "volume_h24_usd": 13047.73,
-          "volume_share_pct": 0.8,
-          "median_reserve_usd": 1711.25,
+          "count": 149,
+          "share_of_sample_pct": 6.8,
+          "volume_h24_usd": 135.44,
+          "volume_share_pct": 0.0,
+          "median_reserve_usd": 1763.69,
           "median_volume_h24_usd": 0.0,
-          "total_reserve_usd": 192182.01
+          "total_reserve_usd": 1328953.25
         },
         {
           "label": "14-30d",
-          "count": 27,
-          "share_of_sample_pct": 1.5,
-          "volume_h24_usd": 176.6,
+          "count": 14,
+          "share_of_sample_pct": 0.6,
+          "volume_h24_usd": 730.9,
           "volume_share_pct": 0.0,
-          "median_reserve_usd": 1809.45,
+          "median_reserve_usd": 7543.65,
           "median_volume_h24_usd": 0.0,
-          "total_reserve_usd": 137247.42
+          "total_reserve_usd": 133235.9
         },
         {
           "label": "30d+",
-          "count": 13,
-          "share_of_sample_pct": 0.7,
-          "volume_h24_usd": 11483.49,
-          "volume_share_pct": 0.7,
-          "median_reserve_usd": 8012.32,
+          "count": 8,
+          "share_of_sample_pct": 0.4,
+          "volume_h24_usd": 0,
+          "volume_share_pct": 0.0,
+          "median_reserve_usd": 2803.51,
           "median_volume_h24_usd": 0.0,
-          "total_reserve_usd": 146682.08
+          "total_reserve_usd": 37628.44
         }
       ],
       "top_pools": [
         {
-          "name": "CI / FRONTIER",
-          "address": "3JU2EtSR1aJrB8k6R1PgrsGbV7ZN8a2skxnpCRLYVisW",
-          "pool_created_at": "2026-12-11T23:53:57Z",
-          "age_hours": 10.81,
-          "reserve_usd": 1786.1813,
-          "volume_h24_usd": 65194.3490051527,
-          "fdv_usd": 1616.8968913899,
-          "tx_h24": 2043
+          "name": "ZRUNE / SOL",
+          "address": "4n7sMeViXokKWL6Uh5jLX5h4mjBYpv44HGioDZNcPt3C",
+          "pool_created_at": "2026-12-14T18:14:23Z",
+          "age_hours": 18.66,
+          "reserve_usd": 6578.0086,
+          "volume_h24_usd": 87313.7058500514,
+          "fdv_usd": 10750.13767,
+          "tx_h24": 2390
         },
         {
-          "name": "PERPUP / SOL",
-          "address": "3V1d962RLZVQR6a9CMSsDaUz6psQfpHd4ePShtaxC3bJ",
-          "pool_created_at": "2026-12-11T14:15:03Z",
-          "age_hours": 20.46,
+          "name": "KESTREL / SOL",
+          "address": "F5DvAeWpeR4eatdU9daPwcRTg3KTapP6wFkU1gJ2XTiX",
+          "pool_created_at": "2026-12-15T01:55:05Z",
+          "age_hours": 10.98,
           "reserve_usd": 0.0,
-          "volume_h24_usd": 64306.0115704412,
-          "fdv_usd": 71034.8313645893,
-          "tx_h24": 1726
+          "volume_h24_usd": 71120.4015215952,
+          "fdv_usd": 32374.7734353785,
+          "tx_h24": 1983
         },
         {
-          "name": "Stratum / SOL",
-          "address": "94ocpLevCxTSnPggDeHwX934n9sCNK3GmVCT6j1Paxm1",
-          "pool_created_at": "2026-12-11T14:56:37Z",
-          "age_hours": 19.77,
+          "name": "Bird / EURC",
+          "address": "5yi35LyuTzzbaed7CdTweNg3kag9MpKp2ZzpPjzoCbAj",
+          "pool_created_at": "2026-12-14T16:42:49Z",
+          "age_hours": 20.18,
+          "reserve_usd": 2332.8504,
+          "volume_h24_usd": 69605.027590066,
+          "fdv_usd": 2184.2439644741,
+          "tx_h24": 2133
+        },
+        {
+          "name": "BIANCA / YZY",
+          "address": "3Bumsj2r3FXzdhxmzse981ZgUDVHc1KC1o2m4CJrYeW1",
+          "pool_created_at": "2026-12-15T03:44:54Z",
+          "age_hours": 9.15,
           "reserve_usd": 0.0,
-          "volume_h24_usd": 54456.3002816243,
-          "fdv_usd": 23273.4853891847,
-          "tx_h24": 1550
+          "volume_h24_usd": 63021.341988571,
+          "fdv_usd": 23167.6054816731,
+          "tx_h24": 2420
         },
         {
-          "name": "BITCARVE / SOL",
-          "address": "C9bsdC2mJNTRV3cyfjJGwogNdBhqQVFkzm45NqcoUp8w",
-          "pool_created_at": "2026-12-11T14:50:15Z",
-          "age_hours": 19.87,
+          "name": "Bobby / SOL",
+          "address": "5ZpRd56WHDn5DMdqTTUGBgiV7LHDLTvQVXyRm3hi2ec3",
+          "pool_created_at": "2026-12-15T00:56:31Z",
+          "age_hours": 11.95,
+          "reserve_usd": 10428.8817,
+          "volume_h24_usd": 51316.5407408159,
+          "fdv_usd": 10185.13756,
+          "tx_h24": 925
+        },
+        {
+          "name": "Vibecoin / FRONTIER",
+          "address": "BQRX1ojDuqLgfH5Xe8oUsL8UCxihpFsLVDYkLCFZwf9R",
+          "pool_created_at": "2026-12-15T02:49:27Z",
+          "age_hours": 10.07,
           "reserve_usd": 0.0,
-          "volume_h24_usd": 49174.2534803127,
-          "fdv_usd": 24093.3977720957,
-          "tx_h24": 1570
+          "volume_h24_usd": 50043.8667867514,
+          "fdv_usd": 22925.31591,
+          "tx_h24": 1801
         },
         {
-          "name": "MIN / SOL",
-          "address": "CrRABEgTTceBBbva65TUSYKa5zQNMwTVUKckuS6USX2z",
-          "pool_created_at": "2026-12-11T12:01:39Z",
-          "age_hours": 22.68,
-          "reserve_usd": 2848.9388,
-          "volume_h24_usd": 46570.4944402863,
-          "fdv_usd": 2372.5399061886,
-          "tx_h24": 1368
-        },
-        {
-          "name": "ZECSNARK / SOL",
-          "address": "FLtQWFikDpQuG8KFtXd1ZtXQgRtuLB92snJeNF9hsGBb",
-          "pool_created_at": "2026-12-11T16:40:50Z",
-          "age_hours": 18.03,
+          "name": "Basilisk / FRONTIER",
+          "address": "9YL7FHR1u4EtD2jDqZ2Q1ecsqzA3X91SboCt9jPE65wg",
+          "pool_created_at": "2026-12-15T00:32:52Z",
+          "age_hours": 12.35,
           "reserve_usd": 0.0,
-          "volume_h24_usd": 39829.6461778611,
-          "fdv_usd": 17157.3552091702,
-          "tx_h24": 1045
+          "volume_h24_usd": 49406.0907994254,
+          "fdv_usd": 23258.5228099519,
+          "tx_h24": 1240
         },
         {
-          "name": "KEYSTONE / SOL",
-          "address": "GSPTG9VpnBFmseoMrreqvv2u7zATWgu2ASUqUxbKWv4W",
-          "pool_created_at": "2026-12-11T19:46:26Z",
-          "age_hours": 14.94,
+          "name": "INTACT / SOL",
+          "address": "HBK19tDHGLhTkAzERLNRTtmRR2RwbAseRRHwPanVRBX4",
+          "pool_created_at": "2026-12-14T17:23:53Z",
+          "age_hours": 19.5,
+          "reserve_usd": 4711.7932,
+          "volume_h24_usd": 40505.522020767,
+          "fdv_usd": 6211.4107543973,
+          "tx_h24": 992
+        },
+        {
+          "name": "Luke / wXMR",
+          "address": "4GG4PAwV2EZszw6CvnYR1efPFZAGtPdKUzTeKxfmTDaR",
+          "pool_created_at": "2026-12-14T20:43:16Z",
+          "age_hours": 16.17,
           "reserve_usd": 0.0,
-          "volume_h24_usd": 37963.4164682306,
-          "fdv_usd": 23734.2900370429,
-          "tx_h24": 1154
+          "volume_h24_usd": 36817.6516569964,
+          "fdv_usd": 21621.68772,
+          "tx_h24": 1137
         },
         {
-          "name": "DRIP / SOL",
-          "address": "Hmkw5rwtmiyZM3gwTXftjNknycrrnmBELKSgGmQ3TSHe",
-          "pool_created_at": "2026-12-11T22:26:14Z",
-          "age_hours": 12.27,
-          "reserve_usd": 2036.2068,
-          "volume_h24_usd": 36608.3374246737,
-          "fdv_usd": 1956.3600005127,
-          "tx_h24": 1102
-        },
-        {
-          "name": "Bitpool / SOL",
-          "address": "muQ3a2tkdUSfL6TuBEJaNQZB2TKHutbDmFWV5MndWfE",
-          "pool_created_at": "2026-12-12T01:52:30Z",
-          "age_hours": 8.84,
-          "reserve_usd": 9500.9577,
-          "volume_h24_usd": 36091.7581378895,
-          "fdv_usd": 20807.59113412,
-          "tx_h24": 1299
-        },
-        {
-          "name": "MCAT / WETH",
-          "address": "FXkPeTPipmw75nc6cdqKvam4KL36RZZQtLrEZ2NxUw2f",
-          "pool_created_at": "2026-12-11T20:36:19Z",
-          "age_hours": 14.11,
-          "reserve_usd": 3519.0087,
-          "volume_h24_usd": 33339.3364734899,
-          "fdv_usd": 3986.125984,
-          "tx_h24": 957
+          "name": "Node\u00b2 / SOL",
+          "address": "6qRoPjbJjLa7n3CWvTtqyYV1TAV5WQEQhha2YqAvXket",
+          "pool_created_at": "2026-12-14T14:58:29Z",
+          "age_hours": 21.92,
+          "reserve_usd": 0.0,
+          "volume_h24_usd": 36447.7562355285,
+          "fdv_usd": 18469.6528458627,
+          "tx_h24": 1088
         }
       ],
       "cohorts": [
@@ -875,16 +875,16 @@
           "truncated_at_page_cap": true,
           "duplicates_removed": 0,
           "fetched_created_range_utc": [
-            "2026-12-10T15:32:19Z",
-            "2026-12-12T10:32:08Z"
+            "2026-12-13T21:06:21Z",
+            "2026-12-15T12:51:25Z"
           ],
           "survival": {
-            "reserve_gte_1000_usd_pct": 76.4,
-            "reserve_gte_10000_usd_pct": 0.7
+            "reserve_gte_1000_usd_pct": 85.6,
+            "reserve_gte_10000_usd_pct": 4.0
           },
-          "still_trading_pct": 51.4,
-          "median_reserve_usd": 1613.86,
-          "median_volume_h24_usd": 124.63
+          "still_trading_pct": 62.3,
+          "median_reserve_usd": 1568.82,
+          "median_volume_h24_usd": 398.7
         },
         {
           "label": "~1d (20-28h old)",
@@ -892,20 +892,20 @@
             20,
             28
           ],
-          "pool_count": 75,
+          "pool_count": 172,
           "truncated_at_page_cap": false,
           "duplicates_removed": 0,
           "fetched_created_range_utc": [
-            "2026-12-11T07:18:25Z",
-            "2026-12-11T14:48:36Z"
+            "2026-12-14T09:06:34Z",
+            "2026-12-14T16:57:13Z"
           ],
           "survival": {
-            "reserve_gte_1000_usd_pct": 86.67,
-            "reserve_gte_10000_usd_pct": 1.33
+            "reserve_gte_1000_usd_pct": 84.3,
+            "reserve_gte_10000_usd_pct": 1.16
           },
-          "still_trading_pct": 49.33,
-          "median_reserve_usd": 1624.77,
-          "median_volume_h24_usd": 73.4
+          "still_trading_pct": 69.77,
+          "median_reserve_usd": 1553.86,
+          "median_volume_h24_usd": 874.22
         },
         {
           "label": "~3d (60-84h old)",
@@ -913,19 +913,19 @@
             60,
             84
           ],
-          "pool_count": 424,
+          "pool_count": 553,
           "truncated_at_page_cap": false,
-          "duplicates_removed": 0,
+          "duplicates_removed": 1,
           "fetched_created_range_utc": [
-            "2026-12-08T22:59:14Z",
-            "2026-12-09T22:34:02Z"
+            "2026-12-12T01:13:49Z",
+            "2026-12-13T01:01:38Z"
           ],
           "survival": {
-            "reserve_gte_1000_usd_pct": 76.65,
-            "reserve_gte_10000_usd_pct": 1.18
+            "reserve_gte_1000_usd_pct": 63.83,
+            "reserve_gte_10000_usd_pct": 0.72
           },
-          "still_trading_pct": 0.71,
-          "median_reserve_usd": 1580.26,
+          "still_trading_pct": 1.27,
+          "median_reserve_usd": 1562.37,
           "median_volume_h24_usd": 0.0
         },
         {
@@ -934,19 +934,19 @@
             144,
             192
           ],
-          "pool_count": 371,
+          "pool_count": 612,
           "truncated_at_page_cap": false,
-          "duplicates_removed": 0,
+          "duplicates_removed": 1,
           "fetched_created_range_utc": [
-            "2026-12-04T11:28:58Z",
-            "2026-12-06T10:49:26Z"
+            "2026-12-07T13:07:10Z",
+            "2026-12-09T12:58:07Z"
           ],
           "survival": {
-            "reserve_gte_1000_usd_pct": 77.36,
-            "reserve_gte_10000_usd_pct": 5.39
+            "reserve_gte_1000_usd_pct": 81.86,
+            "reserve_gte_10000_usd_pct": 1.8
           },
-          "still_trading_pct": 1.89,
-          "median_reserve_usd": 1647.4,
+          "still_trading_pct": 0.16,
+          "median_reserve_usd": 1657.58,
           "median_volume_h24_usd": 0.0
         },
         {
@@ -955,19 +955,19 @@
             312,
             360
           ],
-          "pool_count": 31,
+          "pool_count": 14,
           "truncated_at_page_cap": false,
           "duplicates_removed": 0,
           "fetched_created_range_utc": [
-            "2026-11-27T12:35:41Z",
-            "2026-11-29T07:26:16Z"
+            "2026-11-30T15:25:27Z",
+            "2026-12-02T12:51:59Z"
           ],
           "survival": {
             "reserve_gte_1000_usd_pct": 100.0,
-            "reserve_gte_10000_usd_pct": 22.58
+            "reserve_gte_10000_usd_pct": 50.0
           },
           "still_trading_pct": 0.0,
-          "median_reserve_usd": 1809.45,
+          "median_reserve_usd": 7261.85,
           "median_volume_h24_usd": 0.0
         },
         {
@@ -976,19 +976,19 @@
             672,
             768
           ],
-          "pool_count": 23,
+          "pool_count": 15,
           "truncated_at_page_cap": false,
           "duplicates_removed": 0,
           "fetched_created_range_utc": [
-            "2026-11-10T11:22:27Z",
-            "2026-11-14T09:21:17Z"
+            "2026-11-13T15:26:41Z",
+            "2026-11-17T04:41:12Z"
           ],
           "survival": {
-            "reserve_gte_1000_usd_pct": 95.65,
-            "reserve_gte_10000_usd_pct": 34.78
+            "reserve_gte_1000_usd_pct": 86.67,
+            "reserve_gte_10000_usd_pct": 33.33
           },
-          "still_trading_pct": 17.39,
-          "median_reserve_usd": 3272.97,
+          "still_trading_pct": 6.67,
+          "median_reserve_usd": 2550.98,
           "median_volume_h24_usd": 0.0
         }
       ]
@@ -1191,195 +1191,195 @@
     {
       "dex_id": "moonshot",
       "name": "Moonshot",
-      "sample_size": 71,
-      "total_reserve_usd": 360467.35,
-      "total_volume_h24_usd": 8895.49,
-      "median_age_hours": 77.7,
-      "median_reserve_usd": 5090.06,
-      "volume_from_under_24h_pct": 44.1,
-      "pools_older_than_7d": 12,
+      "sample_size": 49,
+      "total_reserve_usd": 242129.39,
+      "total_volume_h24_usd": 753.12,
+      "median_age_hours": 73.03,
+      "median_reserve_usd": 5006.73,
+      "volume_from_under_24h_pct": 2.9,
+      "pools_older_than_7d": 11,
       "oldest_visible_pool": {
-        "name": "COINSTONE / USDC",
-        "address": "2mTByggPNCkobXbAPKDpDLXfM49mR5Dj6AHmjdWYwUaW",
-        "pool_created_at": "2026-11-10T11:59:21Z",
-        "age_hours": 766.72,
-        "reserve_usd": 5479.0271,
+        "name": "GTA6 / USDC",
+        "address": "4cQM3PSCi98dJf2AY6Uij7h5V1Cvo43p9ZbtfqB8Pepr",
+        "pool_created_at": "2026-11-15T07:08:20Z",
+        "age_hours": 725.76,
+        "reserve_usd": 5099.5813,
         "volume_h24_usd": 0.0,
-        "fdv_usd": 5031.746704,
+        "fdv_usd": 5059.922272,
         "tx_h24": 0
       },
       "age_buckets": [
         {
           "label": "<6h",
-          "count": 1,
-          "share_of_sample_pct": 1.4,
-          "volume_h24_usd": 91.41,
-          "volume_share_pct": 1.0,
-          "median_reserve_usd": 5071.38,
-          "median_volume_h24_usd": 91.41,
-          "total_reserve_usd": 5071.38
+          "count": 0,
+          "share_of_sample_pct": 0.0,
+          "volume_h24_usd": 0,
+          "volume_share_pct": 0.0,
+          "median_reserve_usd": null,
+          "median_volume_h24_usd": null,
+          "total_reserve_usd": 0
         },
         {
           "label": "6-24h",
-          "count": 18,
-          "share_of_sample_pct": 25.4,
-          "volume_h24_usd": 3834.3,
-          "volume_share_pct": 43.1,
-          "median_reserve_usd": 5094.82,
-          "median_volume_h24_usd": 4.49,
-          "total_reserve_usd": 92008.89
+          "count": 8,
+          "share_of_sample_pct": 16.3,
+          "volume_h24_usd": 22.05,
+          "volume_share_pct": 2.9,
+          "median_reserve_usd": 5008.9,
+          "median_volume_h24_usd": 1.63,
+          "total_reserve_usd": 39914.89
         },
         {
           "label": "1-3d",
           "count": 15,
-          "share_of_sample_pct": 21.1,
-          "volume_h24_usd": 451.59,
-          "volume_share_pct": 5.1,
-          "median_reserve_usd": 4978.86,
+          "share_of_sample_pct": 30.6,
+          "volume_h24_usd": 461.42,
+          "volume_share_pct": 61.3,
+          "median_reserve_usd": 4916.84,
           "median_volume_h24_usd": 0.0,
-          "total_reserve_usd": 74309.82
+          "total_reserve_usd": 76326.33
         },
         {
           "label": "3-7d",
-          "count": 25,
-          "share_of_sample_pct": 35.2,
-          "volume_h24_usd": 4510.97,
-          "volume_share_pct": 50.7,
-          "median_reserve_usd": 5117.14,
+          "count": 15,
+          "share_of_sample_pct": 30.6,
+          "volume_h24_usd": 264.67,
+          "volume_share_pct": 35.1,
+          "median_reserve_usd": 4987.13,
           "median_volume_h24_usd": 0.0,
-          "total_reserve_usd": 127371.2
+          "total_reserve_usd": 70760.37
         },
         {
           "label": "7-14d",
-          "count": 10,
-          "share_of_sample_pct": 14.1,
-          "volume_h24_usd": 3.49,
-          "volume_share_pct": 0.0,
-          "median_reserve_usd": 5151.18,
+          "count": 8,
+          "share_of_sample_pct": 16.3,
+          "volume_h24_usd": 4.98,
+          "volume_share_pct": 0.7,
+          "median_reserve_usd": 5037.28,
           "median_volume_h24_usd": 0.0,
-          "total_reserve_usd": 50801.73
+          "total_reserve_usd": 40224.83
         },
         {
           "label": "14-30d",
-          "count": 1,
-          "share_of_sample_pct": 1.4,
-          "volume_h24_usd": 3.74,
+          "count": 2,
+          "share_of_sample_pct": 4.1,
+          "volume_h24_usd": 0,
           "volume_share_pct": 0.0,
-          "median_reserve_usd": 5425.29,
-          "median_volume_h24_usd": 3.74,
-          "total_reserve_usd": 5425.29
+          "median_reserve_usd": 4901.69,
+          "median_volume_h24_usd": 0.0,
+          "total_reserve_usd": 9803.39
         },
         {
           "label": "30d+",
           "count": 1,
-          "share_of_sample_pct": 1.4,
+          "share_of_sample_pct": 2.0,
           "volume_h24_usd": 0,
           "volume_share_pct": 0.0,
-          "median_reserve_usd": 5479.03,
+          "median_reserve_usd": 5099.58,
           "median_volume_h24_usd": 0.0,
-          "total_reserve_usd": 5479.03
+          "total_reserve_usd": 5099.58
         }
       ],
       "top_pools": [
         {
-          "name": "BELLA / USDC",
-          "address": "JC2gsnVbfHzk6PfrSsGVEMEvfmiLbhwhad5T6W63Squi",
-          "pool_created_at": "2026-12-05T11:28:52Z",
-          "age_hours": 167.23,
-          "reserve_usd": 5066.7106,
-          "volume_h24_usd": 4280.756238475,
-          "fdv_usd": 5045.70214,
-          "tx_h24": 51
-        },
-        {
-          "name": "MILLY / USDC",
-          "address": "8xbuwEcCxzMBwi9S683RCBrToDd7bezP8bevfCE8Gps4",
-          "pool_created_at": "2026-12-11T21:36:02Z",
-          "age_hours": 13.11,
-          "reserve_usd": 5169.0433,
-          "volume_h24_usd": 3658.9047887356,
-          "fdv_usd": 5029.39601,
-          "tx_h24": 56
-        },
-        {
-          "name": "FTRS / USDC",
-          "address": "Yx9o5VyumoAVes1e3F9EzG8Kxp1291wyAHdFkpFdUMg",
-          "pool_created_at": "2026-12-11T06:38:57Z",
-          "age_hours": 28.06,
-          "reserve_usd": 5082.0665,
-          "volume_h24_usd": 445.1227905534,
-          "fdv_usd": 5074.164398,
-          "tx_h24": 27
-        },
-        {
-          "name": "REPTILLIAN / USDC",
-          "address": "Bj5V7x1KNNW4uRKvPr76WYAmNYC3F1YiE9zUbhWdTp72",
-          "pool_created_at": "2026-12-09T05:00:32Z",
-          "age_hours": 77.7,
-          "reserve_usd": 5704.2702,
-          "volume_h24_usd": 226.4647836011,
-          "fdv_usd": 5697.452457,
+          "name": "MMM / USDC",
+          "address": "AVxCBXQdP9PmwjGCAHpum1g5889Vr4K14cQ62gtXxCw2",
+          "pool_created_at": "2026-12-14T00:09:06Z",
+          "age_hours": 36.74,
+          "reserve_usd": 5873.3135,
+          "volume_h24_usd": 291.9387029738,
+          "fdv_usd": 5935.27524,
           "tx_h24": 4
         },
         {
-          "name": "AIUSA / USDC",
-          "address": "3hhW69XLB5TGVMG2SHMvyNGYAJ4kTzNQXqFSCiL8HkAN",
-          "pool_created_at": "2026-12-12T06:42:34Z",
-          "age_hours": 4.0,
-          "reserve_usd": 5071.3805,
-          "volume_h24_usd": 91.4053893895,
-          "fdv_usd": 5057.768078,
+          "name": "AURUM / USDC",
+          "address": "96zGqCF7ra27Z99ezLc62qD5patc8jDwiNqxrN4tiLqH",
+          "pool_created_at": "2026-12-12T12:13:42Z",
+          "age_hours": 72.67,
+          "reserve_usd": 5045.143,
+          "volume_h24_usd": 264.6727784699,
+          "fdv_usd": 5011.288293,
+          "tx_h24": 4
+        },
+        {
+          "name": "ASDC / USDC",
+          "address": "AJMZJnF4x1kPsxQAzJRvYkB4vxpNW89P1D5LBTxAyguc",
+          "pool_created_at": "2026-12-13T00:23:18Z",
+          "age_hours": 60.51,
+          "reserve_usd": 5318.4848,
+          "volume_h24_usd": 147.0110507591,
+          "fdv_usd": 5333.085601,
+          "tx_h24": 134
+        },
+        {
+          "name": "GTAVI / USDC",
+          "address": "C5unUk5YeQrJCBdShytks4chHiUbNoRv7Zv7ZSzxMJTJ",
+          "pool_created_at": "2026-12-14T03:27:58Z",
+          "age_hours": 33.43,
+          "reserve_usd": 4967.6891,
+          "volume_h24_usd": 20.7830998698,
+          "fdv_usd": 5030.121185,
           "tx_h24": 3
         },
         {
-          "name": "MUSIC / USDC",
-          "address": "BAw56idSNxRqUyjnb8vD2vi47uAmcTgmJua38y23jjd6",
-          "pool_created_at": "2026-12-11T19:37:52Z",
-          "age_hours": 15.08,
-          "reserve_usd": 5205.5648,
-          "volume_h24_usd": 78.1657099806,
-          "fdv_usd": 5159.733419,
-          "tx_h24": 8
-        },
-        {
-          "name": "RIPPUNCMON / USDC",
-          "address": "7zQt9g1TnDWG44hxJYYsQxcvAwLUK62qSm8kgYwQ72yn",
-          "pool_created_at": "2026-12-11T20:54:15Z",
-          "age_hours": 13.81,
-          "reserve_usd": 5221.6869,
-          "volume_h24_usd": 29.9273847512,
-          "fdv_usd": 5054.845883,
+          "name": "SHRINCS / USDC",
+          "address": "GQsvTXxhXJpEV8ZHgLaxctFeCgNsV6LxJreUZRKPgooG",
+          "pool_created_at": "2026-12-14T14:23:57Z",
+          "age_hours": 22.5,
+          "reserve_usd": 4856.2903,
+          "volume_h24_usd": 5.8407969403,
+          "fdv_usd": 5019.158116,
           "tx_h24": 2
         },
         {
-          "name": "INW / USDC",
-          "address": "CJVRDAao7xZ8G9DURHUs1QsVrJkneq4jqZPMcSw4du9b",
-          "pool_created_at": "2026-12-11T14:14:42Z",
-          "age_hours": 20.47,
-          "reserve_usd": 5108.0813,
-          "volume_h24_usd": 15.0052190407,
-          "fdv_usd": 5029.698753,
-          "tx_h24": 4
-        },
-        {
-          "name": "LOOT / USDC",
-          "address": "HeEpF2UHh75MfcxcGtA5gKcuEqvDPQmxsGBRwRbJmyTS",
-          "pool_created_at": "2026-12-12T01:42:31Z",
-          "age_hours": 9.0,
-          "reserve_usd": 5049.7601,
-          "volume_h24_usd": 9.9692271241,
-          "fdv_usd": 5019.581331,
+          "name": "FORDOLLY / USDC",
+          "address": "7B6SabgS4JXFSKFNwgVMQGuP3H9GK98YELnHRjJpxTc7",
+          "pool_created_at": "2026-12-15T00:19:24Z",
+          "age_hours": 12.57,
+          "reserve_usd": 5035.0904,
+          "volume_h24_usd": 4.9862777602,
+          "fdv_usd": 5016.295858,
           "tx_h24": 1
         },
         {
-          "name": "QMC / USDC",
-          "address": "4FxGA9htRPkcJPm13Xd96S2PiNoWGPhJgWLNvdb72iYK",
-          "pool_created_at": "2026-12-12T01:29:40Z",
-          "age_hours": 9.22,
-          "reserve_usd": 5067.351,
-          "volume_h24_usd": 8.7819862524,
-          "fdv_usd": 5020.958011,
+          "name": "PARTY / USDC",
+          "address": "2uiFpXbSxinzGaTzdwki9yy8PWDmxzKQz36jr4k1gnFa",
+          "pool_created_at": "2026-12-14T21:07:01Z",
+          "age_hours": 15.78,
+          "reserve_usd": 4982.7043,
+          "volume_h24_usd": 4.9851033351,
+          "fdv_usd": 5015.114362,
+          "tx_h24": 1
+        },
+        {
+          "name": "BUFFETT / USDC",
+          "address": "DLaN3FerzBqzWFR8EvKVPhhWjvAuArGoA8gk95fVwq2R",
+          "pool_created_at": "2026-12-02T04:46:27Z",
+          "age_hours": 320.12,
+          "reserve_usd": 5364.6007,
+          "volume_h24_usd": 3.9778771619,
+          "fdv_usd": 5113.628189,
+          "tx_h24": 1
+        },
+        {
+          "name": "PEPEPE / USDC",
+          "address": "2xU59kKp7ieuDqJCivuZBpgCdvN38XKQh3kyFktgD8Cw",
+          "pool_created_at": "2026-12-14T15:59:21Z",
+          "age_hours": 20.91,
+          "reserve_usd": 5046.7457,
+          "volume_h24_usd": 2.011666625,
+          "fdv_usd": 5010.259201,
           "tx_h24": 4
+        },
+        {
+          "name": "LUHBIH / USDC",
+          "address": "7WJQ4J7G42zGipaNAp1SeuWgCcf1Yso7wEdEBGSa381A",
+          "pool_created_at": "2026-12-14T04:42:42Z",
+          "age_hours": 32.18,
+          "reserve_usd": 5017.5053,
+          "volume_h24_usd": 1.6828994803,
+          "fdv_usd": 5015.766862,
+          "tx_h24": 1
         }
       ],
       "cohorts": [
@@ -1389,20 +1389,20 @@
             0,
             48
           ],
-          "pool_count": 30,
+          "pool_count": 15,
           "truncated_at_page_cap": false,
           "duplicates_removed": 0,
           "fetched_created_range_utc": [
-            "2026-12-10T10:57:16Z",
-            "2026-12-12T06:42:34Z"
+            "2026-12-13T15:26:39Z",
+            "2026-12-15T05:02:36Z"
           ],
           "survival": {
             "reserve_gte_1000_usd_pct": 100.0,
             "reserve_gte_10000_usd_pct": 0.0
           },
           "still_trading_pct": 6.67,
-          "median_reserve_usd": 5074.95,
-          "median_volume_h24_usd": 2.29
+          "median_reserve_usd": 4982.7,
+          "median_volume_h24_usd": 1.24
         },
         {
           "label": "~1d (20-28h old)",
@@ -1410,20 +1410,20 @@
             20,
             28
           ],
-          "pool_count": 4,
+          "pool_count": 3,
           "truncated_at_page_cap": false,
           "duplicates_removed": 0,
           "fetched_created_range_utc": [
-            "2026-12-11T11:04:20Z",
-            "2026-12-11T14:14:42Z"
+            "2026-12-14T14:23:57Z",
+            "2026-12-14T15:59:43Z"
           ],
           "survival": {
             "reserve_gte_1000_usd_pct": 100.0,
             "reserve_gte_10000_usd_pct": 0.0
           },
           "still_trading_pct": 0.0,
-          "median_reserve_usd": 5092.76,
-          "median_volume_h24_usd": 2.58
+          "median_reserve_usd": 5046.75,
+          "median_volume_h24_usd": 2.01
         },
         {
           "label": "~3d (60-84h old)",
@@ -1431,19 +1431,19 @@
             60,
             84
           ],
-          "pool_count": 7,
+          "pool_count": 15,
           "truncated_at_page_cap": false,
           "duplicates_removed": 0,
           "fetched_created_range_utc": [
-            "2026-12-09T00:14:39Z",
-            "2026-12-09T18:52:35Z"
+            "2026-12-12T01:29:40Z",
+            "2026-12-13T00:23:18Z"
           ],
           "survival": {
             "reserve_gte_1000_usd_pct": 100.0,
             "reserve_gte_10000_usd_pct": 0.0
           },
-          "still_trading_pct": 14.29,
-          "median_reserve_usd": 5373.22,
+          "still_trading_pct": 13.33,
+          "median_reserve_usd": 4942.63,
           "median_volume_h24_usd": 0.0
         },
         {
@@ -1452,19 +1452,19 @@
             144,
             192
           ],
-          "pool_count": 29,
+          "pool_count": 11,
           "truncated_at_page_cap": false,
           "duplicates_removed": 0,
           "fetched_created_range_utc": [
-            "2026-12-04T17:33:26Z",
-            "2026-12-06T09:17:20Z"
+            "2026-12-08T03:32:47Z",
+            "2026-12-09T06:32:02Z"
           ],
           "survival": {
-            "reserve_gte_1000_usd_pct": 100.0,
+            "reserve_gte_1000_usd_pct": 90.91,
             "reserve_gte_10000_usd_pct": 0.0
           },
-          "still_trading_pct": 3.45,
-          "median_reserve_usd": 5114.48,
+          "still_trading_pct": 0.0,
+          "median_reserve_usd": 5006.73,
           "median_volume_h24_usd": 0.0
         },
         {
@@ -1473,19 +1473,19 @@
             312,
             360
           ],
-          "pool_count": 3,
+          "pool_count": 6,
           "truncated_at_page_cap": false,
           "duplicates_removed": 0,
           "fetched_created_range_utc": [
-            "2026-11-29T00:46:24Z",
-            "2026-11-29T02:12:09Z"
+            "2026-11-30T13:34:28Z",
+            "2026-12-02T05:04:26Z"
           ],
           "survival": {
             "reserve_gte_1000_usd_pct": 100.0,
             "reserve_gte_10000_usd_pct": 0.0
           },
           "still_trading_pct": 0.0,
-          "median_reserve_usd": 5179.23,
+          "median_reserve_usd": 5089.09,
           "median_volume_h24_usd": 0.0
         },
         {
@@ -1498,211 +1498,211 @@
           "truncated_at_page_cap": false,
           "duplicates_removed": 0,
           "fetched_created_range_utc": [
-            "2026-11-10T11:59:21Z",
-            "2026-11-12T17:15:05Z"
+            "2026-11-15T07:08:20Z",
+            "2026-11-15T21:57:52Z"
           ],
           "survival": {
             "reserve_gte_1000_usd_pct": 100.0,
             "reserve_gte_10000_usd_pct": 0.0
           },
           "still_trading_pct": 0.0,
-          "median_reserve_usd": 5452.16,
-          "median_volume_h24_usd": 1.87
+          "median_reserve_usd": 4840.19,
+          "median_volume_h24_usd": 0.0
         }
       ]
     },
     {
       "dex_id": "bags-fm",
       "name": "Bags.fm",
-      "sample_size": 564,
-      "total_reserve_usd": 17300209.18,
-      "total_volume_h24_usd": 489299.35,
-      "median_age_hours": 39.01,
+      "sample_size": 621,
+      "total_reserve_usd": 10638410.94,
+      "total_volume_h24_usd": 508964.28,
+      "median_age_hours": 61.82,
       "median_reserve_usd": 0.0,
-      "volume_from_under_24h_pct": 76.2,
-      "pools_older_than_7d": 11,
+      "volume_from_under_24h_pct": 99.5,
+      "pools_older_than_7d": 7,
       "oldest_visible_pool": {
-        "name": "CASHTAG / SOL",
-        "address": "AEaHat4vxbCQLGswDRj4mW6jPo9q6UFuiyMUHCdrsHGQ",
-        "pool_created_at": "2026-11-11T08:25:34Z",
-        "age_hours": 746.28,
-        "reserve_usd": 18425.0387,
+        "name": "APAD / SOL",
+        "address": "HrpmufnfAsHgaa2SixfBAJEwq7bd372o7gHbHUzCUbas",
+        "pool_created_at": "2026-11-30T21:11:31Z",
+        "age_hours": 351.7,
+        "reserve_usd": 11634.1914,
         "volume_h24_usd": 0.0,
-        "fdv_usd": 18670.5051,
+        "fdv_usd": 12068.82376,
         "tx_h24": 0
       },
       "age_buckets": [
         {
           "label": "<6h",
-          "count": 33,
-          "share_of_sample_pct": 5.9,
-          "volume_h24_usd": 30207.65,
-          "volume_share_pct": 6.2,
+          "count": 24,
+          "share_of_sample_pct": 3.9,
+          "volume_h24_usd": 42413.28,
+          "volume_share_pct": 8.3,
           "median_reserve_usd": 0.0,
-          "median_volume_h24_usd": 991.93,
-          "total_reserve_usd": 1831962.88
+          "median_volume_h24_usd": 927.8,
+          "total_reserve_usd": 32170.73
         },
         {
           "label": "6-24h",
-          "count": 137,
-          "share_of_sample_pct": 24.3,
-          "volume_h24_usd": 342683.64,
-          "volume_share_pct": 70.0,
-          "median_reserve_usd": 1690.17,
-          "median_volume_h24_usd": 1011.35,
-          "total_reserve_usd": 5427322.0
+          "count": 144,
+          "share_of_sample_pct": 23.2,
+          "volume_h24_usd": 463844.58,
+          "volume_share_pct": 91.1,
+          "median_reserve_usd": 1629.39,
+          "median_volume_h24_usd": 1041.07,
+          "total_reserve_usd": 1027086.56
         },
         {
           "label": "1-3d",
-          "count": 210,
-          "share_of_sample_pct": 37.2,
-          "volume_h24_usd": 91313.53,
-          "volume_share_pct": 18.7,
+          "count": 222,
+          "share_of_sample_pct": 35.7,
+          "volume_h24_usd": 2012.16,
+          "volume_share_pct": 0.4,
           "median_reserve_usd": 0.0,
           "median_volume_h24_usd": 0.0,
-          "total_reserve_usd": 6412738.44
+          "total_reserve_usd": 5980838.48
         },
         {
           "label": "3-7d",
-          "count": 173,
-          "share_of_sample_pct": 30.7,
-          "volume_h24_usd": 25094.53,
-          "volume_share_pct": 5.1,
+          "count": 224,
+          "share_of_sample_pct": 36.1,
+          "volume_h24_usd": 692.08,
+          "volume_share_pct": 0.1,
           "median_reserve_usd": 0.0,
           "median_volume_h24_usd": 0.0,
-          "total_reserve_usd": 3549268.75
+          "total_reserve_usd": 3533843.21
         },
         {
           "label": "7-14d",
           "count": 6,
-          "share_of_sample_pct": 1.1,
-          "volume_h24_usd": 0,
+          "share_of_sample_pct": 1.0,
+          "volume_h24_usd": 2.18,
           "volume_share_pct": 0.0,
-          "median_reserve_usd": 1835.99,
+          "median_reserve_usd": 7447.23,
           "median_volume_h24_usd": 0.0,
-          "total_reserve_usd": 36570.29
+          "total_reserve_usd": 52837.76
         },
         {
           "label": "14-30d",
-          "count": 4,
-          "share_of_sample_pct": 0.7,
-          "volume_h24_usd": 0,
-          "volume_share_pct": 0.0,
-          "median_reserve_usd": 1807.6,
-          "median_volume_h24_usd": 0.0,
-          "total_reserve_usd": 23921.78
-        },
-        {
-          "label": "30d+",
           "count": 1,
           "share_of_sample_pct": 0.2,
           "volume_h24_usd": 0,
           "volume_share_pct": 0.0,
-          "median_reserve_usd": 18425.04,
+          "median_reserve_usd": 11634.19,
           "median_volume_h24_usd": 0.0,
-          "total_reserve_usd": 18425.04
+          "total_reserve_usd": 11634.19
+        },
+        {
+          "label": "30d+",
+          "count": 0,
+          "share_of_sample_pct": 0.0,
+          "volume_h24_usd": 0,
+          "volume_share_pct": 0.0,
+          "median_reserve_usd": null,
+          "median_volume_h24_usd": null,
+          "total_reserve_usd": 0
         }
       ],
       "top_pools": [
         {
-          "name": "CALYPSO / SOL",
-          "address": "d87afFnhxEU6W5k18VJhz9i2obVc7dkMtWTusmVebo5",
-          "pool_created_at": "2026-12-11T20:12:03Z",
-          "age_hours": 14.51,
-          "reserve_usd": 2471.107,
-          "volume_h24_usd": 44090.7886906666,
-          "fdv_usd": 2571.4910882323,
-          "tx_h24": 1400
+          "name": "STEVE / SOL",
+          "address": "8tWVe5aSzVz9VqqhnMzmNzyfuYVTinfymbfV51FDTTq7",
+          "pool_created_at": "2026-12-14T15:32:19Z",
+          "age_hours": 21.36,
+          "reserve_usd": 0.0,
+          "volume_h24_usd": 69389.8794171064,
+          "fdv_usd": 27704.9771337827,
+          "tx_h24": 1793
         },
         {
-          "name": "AFTERSHOCK / SOL",
-          "address": "2skYEY7Ag2tEteGSP2wqV9A81j4TpocieNR7YLDKREUK",
-          "pool_created_at": "2026-12-12T02:29:27Z",
-          "age_hours": 8.22,
-          "reserve_usd": 5746.2991,
-          "volume_h24_usd": 33040.6189572672,
-          "fdv_usd": 10081.8418832166,
-          "tx_h24": 1222
+          "name": "STEVE / SOL",
+          "address": "tn6NRokLk1L9rqU4NrVRZSuceBjLNzMYYwAacJ7863k",
+          "pool_created_at": "2026-12-15T06:10:44Z",
+          "age_hours": 6.72,
+          "reserve_usd": 3111.1637,
+          "volume_h24_usd": 42721.2867705741,
+          "fdv_usd": 3577.002133,
+          "tx_h24": 1726
         },
         {
-          "name": "PERPSMODE / SOL",
-          "address": "4twYP3faCa2iR8zJGovRH2e3trkf848iXGk6WLCEKZxZ",
-          "pool_created_at": "2026-12-11T04:14:57Z",
-          "age_hours": 30.46,
-          "reserve_usd": 28434.1297,
-          "volume_h24_usd": 30058.948242112,
-          "fdv_usd": 28824.8204693086,
-          "tx_h24": 5674
+          "name": "STEVE / SOL",
+          "address": "FeupeKVsHKkCyiRx9xycPcELZocM7nZmxnw2kxSTZJ2Y",
+          "pool_created_at": "2026-12-14T15:34:28Z",
+          "age_hours": 21.32,
+          "reserve_usd": 0.0,
+          "volume_h24_usd": 41350.9490980447,
+          "fdv_usd": 25578.1801658545,
+          "tx_h24": 843
         },
         {
-          "name": "SEND / SOL",
-          "address": "G15iz9Sr6QZNwE9cxiRBGumDCCczWGfqX3S7TRgdwiP8",
-          "pool_created_at": "2026-12-11T22:14:18Z",
-          "age_hours": 12.47,
-          "reserve_usd": 12171.6255,
-          "volume_h24_usd": 27110.5835651251,
-          "fdv_usd": 12144.4707356757,
-          "tx_h24": 853
+          "name": "STEVE / SOL",
+          "address": "47hDdWACYE8uNGcpsJk9niN3ABuS6XaSXaarhfx98FUn",
+          "pool_created_at": "2026-12-14T15:26:57Z",
+          "age_hours": 21.45,
+          "reserve_usd": 1758.0218,
+          "volume_h24_usd": 35813.2598636729,
+          "fdv_usd": 1732.281833,
+          "tx_h24": 806
         },
         {
-          "name": "BTH / SOL",
-          "address": "FE9RuzJWZf1nug84TdJMwwcidocu6EjAz1jFwtvgfhJZ",
-          "pool_created_at": "2026-12-11T22:11:33Z",
-          "age_hours": 12.52,
-          "reserve_usd": 1728.0837,
-          "volume_h24_usd": 19696.1680316316,
-          "fdv_usd": 1718.2884887376,
-          "tx_h24": 719
+          "name": "STEINY / SOL",
+          "address": "FUmN5T8D1Chpmh3LL1VBqPK33UMZ15hpH4omCR1aHpFK",
+          "pool_created_at": "2026-12-15T06:40:12Z",
+          "age_hours": 6.23,
+          "reserve_usd": 11836.6631,
+          "volume_h24_usd": 23673.1142073583,
+          "fdv_usd": 11791.99024,
+          "tx_h24": 8898
         },
         {
-          "name": "SCHLONG / SOL",
-          "address": "8HfTs5zhPfVyGPZi7xf7RjgVRDKhq8JCgmCrR8N4jkaM",
-          "pool_created_at": "2026-12-11T04:34:26Z",
-          "age_hours": 30.14,
-          "reserve_usd": 14093.6383,
-          "volume_h24_usd": 19581.1541003761,
-          "fdv_usd": 14083.3317139558,
-          "tx_h24": 535
+          "name": "CT / SOL",
+          "address": "9LA4f6aK1dy6D19ywGM56gDZxPVisCQNip7Z9sdVKHxZ",
+          "pool_created_at": "2026-12-15T08:38:44Z",
+          "age_hours": 4.25,
+          "reserve_usd": 1639.5258,
+          "volume_h24_usd": 20236.9931092188,
+          "fdv_usd": 1623.409262,
+          "tx_h24": 577
         },
         {
-          "name": "OAT / SOL",
-          "address": "BhmXzVKAqUeHupFFqCuqvVK7cK11pmqUTLu6ezZehwne",
-          "pool_created_at": "2026-12-11T08:09:21Z",
-          "age_hours": 26.56,
-          "reserve_usd": 15143.4765,
-          "volume_h24_usd": 19000.3319208495,
-          "fdv_usd": 15137.92791,
-          "tx_h24": 1216
+          "name": "X / SOL",
+          "address": "Dzrz8RPNxMFYzzarXkYRWm6j4PJoLzN4WY1kgHJD84F5",
+          "pool_created_at": "2026-12-15T01:44:45Z",
+          "age_hours": 11.15,
+          "reserve_usd": 1626.1644,
+          "volume_h24_usd": 18711.7855345363,
+          "fdv_usd": 1616.914292,
+          "tx_h24": 546
         },
         {
-          "name": "Steve / SOL",
-          "address": "5rnGWzmhdivr2ZXU6bUX24PzGQwh2PvewWt6WGh7j7Nt",
-          "pool_created_at": "2026-12-11T23:51:35Z",
-          "age_hours": 10.85,
-          "reserve_usd": 1696.5816,
-          "volume_h24_usd": 17842.4153411901,
-          "fdv_usd": 1686.3094557858,
-          "tx_h24": 452
+          "name": "STEVE / SOL",
+          "address": "8aYYZRBvu8xZiWxRap3qPBpPGYB2Bj1W4LkZzMgymPG5",
+          "pool_created_at": "2026-12-14T15:33:27Z",
+          "age_hours": 21.34,
+          "reserve_usd": 16819.6801,
+          "volume_h24_usd": 11840.3042293407,
+          "fdv_usd": 17088.314,
+          "tx_h24": 168
         },
         {
-          "name": "LOOONG / SOL",
-          "address": "DTF2esyPoaqxQwMfiq24515pF2EvWdzNBELnk85wPbRQ",
-          "pool_created_at": "2026-12-11T18:38:14Z",
-          "age_hours": 16.07,
-          "reserve_usd": 1695.2707,
-          "volume_h24_usd": 17567.4426637099,
-          "fdv_usd": 1681.3841570037,
-          "tx_h24": 393
+          "name": "STEVE / SOL",
+          "address": "4susLudmoxyVxwRrNsXEUDY82nLAzRwhq2c21YPbnTsf",
+          "pool_created_at": "2026-12-14T22:21:33Z",
+          "age_hours": 14.54,
+          "reserve_usd": 11354.6362,
+          "volume_h24_usd": 11310.5767009418,
+          "fdv_usd": 11326.66603,
+          "tx_h24": 15091
         },
         {
-          "name": "CLOUDFLARE / SOL",
-          "address": "453R5gUDeGTUqAGKJMJcLooUZP1pxVwtuQvN7Ziu9Csp",
-          "pool_created_at": "2026-12-09T05:54:40Z",
-          "age_hours": 76.8,
-          "reserve_usd": 21176.8237,
-          "volume_h24_usd": 13944.3998465245,
-          "fdv_usd": 21312.6420515297,
-          "tx_h24": 2150
+          "name": "WIAP / SOL",
+          "address": "5KYfpDHPE5EuMq8kCxnEDVkX5ek7QJqVvroiJxGgBK6f",
+          "pool_created_at": "2026-12-14T15:23:09Z",
+          "age_hours": 21.51,
+          "reserve_usd": 1650.4918,
+          "volume_h24_usd": 10936.4362391992,
+          "fdv_usd": 1677.875304,
+          "tx_h24": 629
         }
       ],
       "cohorts": [
@@ -1712,20 +1712,20 @@
             0,
             48
           ],
-          "pool_count": 342,
+          "pool_count": 290,
           "truncated_at_page_cap": false,
           "duplicates_removed": 0,
           "fetched_created_range_utc": [
-            "2026-12-10T10:54:21Z",
-            "2026-12-12T10:37:46Z"
+            "2026-12-13T13:07:41Z",
+            "2026-12-15T12:40:29Z"
           ],
           "survival": {
-            "reserve_gte_1000_usd_pct": 51.46,
-            "reserve_gte_10000_usd_pct": 26.9
+            "reserve_gte_1000_usd_pct": 51.03,
+            "reserve_gte_10000_usd_pct": 6.21
           },
-          "still_trading_pct": 54.09,
-          "median_reserve_usd": 1685.7,
-          "median_volume_h24_usd": 216.81
+          "still_trading_pct": 56.9,
+          "median_reserve_usd": 1624.52,
+          "median_volume_h24_usd": 506.45
         },
         {
           "label": "~1d (20-28h old)",
@@ -1733,20 +1733,20 @@
             20,
             28
           ],
-          "pool_count": 55,
+          "pool_count": 51,
           "truncated_at_page_cap": false,
           "duplicates_removed": 0,
           "fetched_created_range_utc": [
-            "2026-12-11T07:08:01Z",
-            "2026-12-11T14:40:16Z"
+            "2026-12-14T11:42:17Z",
+            "2026-12-14T16:57:10Z"
           ],
           "survival": {
-            "reserve_gte_1000_usd_pct": 36.36,
-            "reserve_gte_10000_usd_pct": 29.09
+            "reserve_gte_1000_usd_pct": 54.9,
+            "reserve_gte_10000_usd_pct": 5.88
           },
-          "still_trading_pct": 60.0,
-          "median_reserve_usd": 0.0,
-          "median_volume_h24_usd": 569.59
+          "still_trading_pct": 96.08,
+          "median_reserve_usd": 1627.88,
+          "median_volume_h24_usd": 1065.9
         },
         {
           "label": "~3d (60-84h old)",
@@ -1754,18 +1754,18 @@
             60,
             84
           ],
-          "pool_count": 124,
+          "pool_count": 167,
           "truncated_at_page_cap": false,
           "duplicates_removed": 0,
           "fetched_created_range_utc": [
-            "2026-12-08T22:57:17Z",
-            "2026-12-09T20:49:45Z"
+            "2026-12-12T01:33:20Z",
+            "2026-12-13T00:56:25Z"
           ],
           "survival": {
-            "reserve_gte_1000_usd_pct": 43.55,
-            "reserve_gte_10000_usd_pct": 27.42
+            "reserve_gte_1000_usd_pct": 41.32,
+            "reserve_gte_10000_usd_pct": 5.99
           },
-          "still_trading_pct": 3.23,
+          "still_trading_pct": 0.6,
           "median_reserve_usd": 0.0,
           "median_volume_h24_usd": 0.0
         },
@@ -1775,18 +1775,18 @@
             144,
             192
           ],
-          "pool_count": 91,
+          "pool_count": 162,
           "truncated_at_page_cap": false,
           "duplicates_removed": 0,
           "fetched_created_range_utc": [
-            "2026-12-04T11:23:11Z",
-            "2026-12-06T10:51:27Z"
+            "2026-12-07T19:55:24Z",
+            "2026-12-09T12:29:21Z"
           ],
           "survival": {
-            "reserve_gte_1000_usd_pct": 31.87,
-            "reserve_gte_10000_usd_pct": 15.38
+            "reserve_gte_1000_usd_pct": 37.65,
+            "reserve_gte_10000_usd_pct": 20.37
           },
-          "still_trading_pct": 0.0,
+          "still_trading_pct": 0.62,
           "median_reserve_usd": 0.0,
           "median_volume_h24_usd": 0.0
         },
@@ -1796,19 +1796,19 @@
             312,
             360
           ],
-          "pool_count": 4,
+          "pool_count": 2,
           "truncated_at_page_cap": false,
           "duplicates_removed": 0,
           "fetched_created_range_utc": [
-            "2026-11-28T03:37:48Z",
-            "2026-11-29T02:55:13Z"
+            "2026-11-30T21:11:31Z",
+            "2026-12-01T14:06:19Z"
           ],
           "survival": {
             "reserve_gte_1000_usd_pct": 100.0,
             "reserve_gte_10000_usd_pct": 50.0
           },
           "still_trading_pct": 0.0,
-          "median_reserve_usd": 9798.02,
+          "median_reserve_usd": 6738.66,
           "median_volume_h24_usd": 0.0
         },
         {
@@ -1817,215 +1817,212 @@
             672,
             768
           ],
-          "pool_count": 3,
+          "pool_count": 0,
           "truncated_at_page_cap": false,
           "duplicates_removed": 0,
-          "fetched_created_range_utc": [
-            "2026-11-11T08:25:34Z",
-            "2026-11-14T03:39:28Z"
-          ],
+          "fetched_created_range_utc": null,
           "survival": {
-            "reserve_gte_1000_usd_pct": 100.0,
-            "reserve_gte_10000_usd_pct": 33.33
+            "reserve_gte_1000_usd_pct": null,
+            "reserve_gte_10000_usd_pct": null
           },
-          "still_trading_pct": 0.0,
-          "median_reserve_usd": 1731.45,
-          "median_volume_h24_usd": 0.0
+          "still_trading_pct": null,
+          "median_reserve_usd": null,
+          "median_volume_h24_usd": null
         }
       ]
     },
     {
       "dex_id": "meteora-dbc",
       "name": "Meteora DBC",
-      "sample_size": 3499,
-      "total_reserve_usd": 119285338.29,
-      "total_volume_h24_usd": 643025.8,
-      "median_age_hours": 62.06,
+      "sample_size": 3593,
+      "total_reserve_usd": 243939895.71,
+      "total_volume_h24_usd": 1484199.54,
+      "median_age_hours": 63.59,
       "median_reserve_usd": 0.0,
-      "volume_from_under_24h_pct": 93.0,
-      "pools_older_than_7d": 19,
+      "volume_from_under_24h_pct": 96.4,
+      "pools_older_than_7d": 27,
       "oldest_visible_pool": {
-        "name": "WTNESS / SOL",
-        "address": "HqCioFJRzqDQQestpD2i919HwP2dYFrieooYAYxYFFX6",
-        "pool_created_at": "2026-11-10T14:03:17Z",
-        "age_hours": 764.66,
-        "reserve_usd": 1654.4675,
-        "volume_h24_usd": 0.0,
-        "fdv_usd": 1605.284603,
-        "tx_h24": 0
+        "name": "PEW / SOL",
+        "address": "3fgVzx8YpDS7rrSkJntc7JeJBUxPDk79pUcg8go6nRdf",
+        "pool_created_at": "2026-11-13T18:18:26Z",
+        "age_hours": 762.59,
+        "reserve_usd": 1573.7934,
+        "volume_h24_usd": 78.3841830942,
+        "fdv_usd": 1562.358016,
+        "tx_h24": 1
       },
       "age_buckets": [
         {
           "label": "<6h",
-          "count": 323,
-          "share_of_sample_pct": 9.2,
-          "volume_h24_usd": 83767.68,
-          "volume_share_pct": 13.0,
+          "count": 425,
+          "share_of_sample_pct": 11.8,
+          "volume_h24_usd": 539769.71,
+          "volume_share_pct": 36.4,
           "median_reserve_usd": 0.0,
-          "median_volume_h24_usd": 0.01,
-          "total_reserve_usd": 100964.5
+          "median_volume_h24_usd": 0.03,
+          "total_reserve_usd": 1569213.02
         },
         {
           "label": "6-24h",
-          "count": 999,
-          "share_of_sample_pct": 28.6,
-          "volume_h24_usd": 512013.65,
-          "volume_share_pct": 79.6,
+          "count": 894,
+          "share_of_sample_pct": 24.9,
+          "volume_h24_usd": 884930.22,
+          "volume_share_pct": 59.6,
           "median_reserve_usd": 0.0,
-          "median_volume_h24_usd": 0.01,
-          "total_reserve_usd": 2902612.04
+          "median_volume_h24_usd": 0.03,
+          "total_reserve_usd": 226382040.9
         },
         {
           "label": "1-3d",
-          "count": 1154,
-          "share_of_sample_pct": 33.0,
-          "volume_h24_usd": 43799.26,
-          "volume_share_pct": 6.8,
+          "count": 1232,
+          "share_of_sample_pct": 34.3,
+          "volume_h24_usd": 23426.24,
+          "volume_share_pct": 1.6,
           "median_reserve_usd": 0.0,
           "median_volume_h24_usd": 0.0,
-          "total_reserve_usd": 114703041.34
+          "total_reserve_usd": 11870509.2
         },
         {
           "label": "3-7d",
           "count": 1000,
-          "share_of_sample_pct": 28.6,
-          "volume_h24_usd": 359.65,
-          "volume_share_pct": 0.1,
+          "share_of_sample_pct": 27.8,
+          "volume_h24_usd": 535.84,
+          "volume_share_pct": 0.0,
           "median_reserve_usd": 0.0,
           "median_volume_h24_usd": 0.0,
-          "total_reserve_usd": 1412254.58
+          "total_reserve_usd": 3879660.69
         },
         {
           "label": "7-14d",
-          "count": 5,
-          "share_of_sample_pct": 0.1,
-          "volume_h24_usd": 19.34,
+          "count": 12,
+          "share_of_sample_pct": 0.3,
+          "volume_h24_usd": 10.27,
           "volume_share_pct": 0.0,
-          "median_reserve_usd": 1909.72,
+          "median_reserve_usd": 1642.53,
           "median_volume_h24_usd": 0.0,
-          "total_reserve_usd": 14813.97
+          "total_reserve_usd": 30101.34
         },
         {
           "label": "14-30d",
-          "count": 8,
-          "share_of_sample_pct": 0.2,
-          "volume_h24_usd": 387.34,
-          "volume_share_pct": 0.1,
-          "median_reserve_usd": 4047.39,
+          "count": 13,
+          "share_of_sample_pct": 0.4,
+          "volume_h24_usd": 29588.94,
+          "volume_share_pct": 2.0,
+          "median_reserve_usd": 1930.44,
           "median_volume_h24_usd": 0.0,
-          "total_reserve_usd": 51483.19
+          "total_reserve_usd": 128313.24
         },
         {
           "label": "30d+",
-          "count": 6,
-          "share_of_sample_pct": 0.2,
-          "volume_h24_usd": 370.8,
-          "volume_share_pct": 0.1,
-          "median_reserve_usd": 1829.76,
-          "median_volume_h24_usd": 0.0,
-          "total_reserve_usd": 55825.45
+          "count": 2,
+          "share_of_sample_pct": 0.1,
+          "volume_h24_usd": 78.38,
+          "volume_share_pct": 0.0,
+          "median_reserve_usd": 1664.24,
+          "median_volume_h24_usd": 39.19,
+          "total_reserve_usd": 3328.49
         }
       ],
       "top_pools": [
         {
-          "name": "PMARC / SOL",
-          "address": "7YqosLKuH1YQ3wX55sH8ii7LiUM5jaBMU44SxK8uj5hx",
-          "pool_created_at": "2026-12-11T13:20:20Z",
-          "age_hours": 21.37,
-          "reserve_usd": 3795.9624,
-          "volume_h24_usd": 35029.3300736007,
-          "fdv_usd": 3765.392034,
-          "tx_h24": 925
+          "name": "MEGASOL / SOL",
+          "address": "8nJwc7ubyanxFNtmRKVA8B45DLdfPTqTvhgiyfgR8JYo",
+          "pool_created_at": "2026-12-15T03:25:50Z",
+          "age_hours": 9.46,
+          "reserve_usd": 2762.449,
+          "volume_h24_usd": 37614.5650313453,
+          "fdv_usd": 2916.571141,
+          "tx_h24": 1100
         },
         {
-          "name": "HAX / SOL",
-          "address": "215pDofrdgrySyonbKzwGjby7c5RtksDWr7tX5dsn6Nn",
-          "pool_created_at": "2026-12-11T10:38:23Z",
-          "age_hours": 24.07,
-          "reserve_usd": 6943.7374,
-          "volume_h24_usd": 33453.1799747426,
-          "fdv_usd": 10657.1312481502,
-          "tx_h24": 690
-        },
-        {
-          "name": "ai18z / SOL",
-          "address": "DmwLg4yFus5MUsQ6Dtv7c6MLN8S2wrWr8gNvGyo8jVY",
-          "pool_created_at": "2026-12-11T22:29:22Z",
-          "age_hours": 12.22,
-          "reserve_usd": 8743.6033,
-          "volume_h24_usd": 32281.5277496541,
-          "fdv_usd": 16869.40467,
-          "tx_h24": 643
-        },
-        {
-          "name": "QUMINT / SOL",
-          "address": "47CynBmd8twFfpCuuhSVXUC398oz9AP5dxLM8FAKK92D",
-          "pool_created_at": "2026-12-11T13:31:17Z",
-          "age_hours": 21.19,
+          "name": "RUNEBALL / WBTC",
+          "address": "3dfEyuTWC4XpUvsSuBuwR69QDq8HHo7zeLY8uq6TeiM7",
+          "pool_created_at": "2026-12-15T04:51:33Z",
+          "age_hours": 8.04,
           "reserve_usd": 0.0,
-          "volume_h24_usd": 25833.0823985114,
-          "fdv_usd": 21261.6522667101,
-          "tx_h24": 728
+          "volume_h24_usd": 36344.5029717004,
+          "fdv_usd": 23949.4109307382,
+          "tx_h24": 1034
         },
         {
-          "name": "QNT / WBTC",
-          "address": "6B3neuovkDQ7MBuvJhRgkirmbvNsBmmKZHMjqnTuWLuR",
-          "pool_created_at": "2026-12-11T22:31:53Z",
-          "age_hours": 12.18,
+          "name": "DMC / WBTC",
+          "address": "FbNj8RGqX95Sjd7pnK5rD3AQoM4DzyoUKJJ4yKNaqbpN",
+          "pool_created_at": "2026-12-14T14:43:42Z",
+          "age_hours": 22.17,
+          "reserve_usd": 3231.8626,
+          "volume_h24_usd": 32286.9433157595,
+          "fdv_usd": 3402.921473,
+          "tx_h24": 760
+        },
+        {
+          "name": "HCAT / HODL",
+          "address": "DS23Gy8YNazwYQSPNxLemmhud7PypprqM35DupkpVjUs",
+          "pool_created_at": "2026-11-16T03:24:19Z",
+          "age_hours": 705.49,
+          "reserve_usd": 90071.6097,
+          "volume_h24_usd": 29430.3249849627,
+          "fdv_usd": 147701.1355,
+          "tx_h24": 181
+        },
+        {
+          "name": "LAPSE / SOL",
+          "address": "9uSoZNPhfihnPk3ADzzP1SCHGAToFAjGMikuBEhRq9Hv",
+          "pool_created_at": "2026-12-14T23:51:55Z",
+          "age_hours": 13.03,
+          "reserve_usd": 1627.2791,
+          "volume_h24_usd": 23216.2170298551,
+          "fdv_usd": 1578.1396310636,
+          "tx_h24": 688
+        },
+        {
+          "name": "GLOW / SOL",
+          "address": "95q4Kr1C4nXEarMiYTVWD6A79ZZj9EYaZTmqS2PLUKp6",
+          "pool_created_at": "2026-12-15T04:30:28Z",
+          "age_hours": 8.39,
           "reserve_usd": 0.0,
-          "volume_h24_usd": 23525.7173079407,
-          "fdv_usd": 25865.3652764924,
-          "tx_h24": 492
+          "volume_h24_usd": 22158.5519606642,
+          "fdv_usd": 46900.81664,
+          "tx_h24": 1574
         },
         {
-          "name": "BTCCHAN / WBTC",
-          "address": "4CoTL1PqT8TcpZnxLePxF2qdeNV16HrdjK9TPptTEueA",
-          "pool_created_at": "2026-12-11T23:52:24Z",
-          "age_hours": 10.84,
-          "reserve_usd": 5601.9242,
-          "volume_h24_usd": 21434.2806507777,
-          "fdv_usd": 7834.6522117293,
-          "tx_h24": 481
+          "name": "STIMMY / SOL",
+          "address": "E8grJJ9pBGXrhLnTzuXdLXiQpFR6XkVdTGK8iRfgfLtV",
+          "pool_created_at": "2026-12-14T13:44:41Z",
+          "age_hours": 23.15,
+          "reserve_usd": 0.0,
+          "volume_h24_usd": 21315.7686169434,
+          "fdv_usd": 25203.5533330243,
+          "tx_h24": 588
         },
         {
-          "name": "FACTORY / SOL",
-          "address": "6WKeoRdDuUqvnDg3vhm4TU3kLcx8ZEWEg2pQVvfXEQjX",
-          "pool_created_at": "2026-12-11T10:50:39Z",
-          "age_hours": 23.87,
-          "reserve_usd": 5860.0754,
-          "volume_h24_usd": 20054.3203114982,
-          "fdv_usd": 5753.486309,
-          "tx_h24": 699
+          "name": "FLAME / SOL",
+          "address": "HPmojAp9pwvhUgE7izMG1qT3x6L3wPVnLzQkmxBf3pAV",
+          "pool_created_at": "2026-12-15T12:05:57Z",
+          "age_hours": 0.8,
+          "reserve_usd": 104.3624,
+          "volume_h24_usd": 19397.472532542,
+          "fdv_usd": 54.91765471,
+          "tx_h24": 194
         },
         {
-          "name": "POW / WBTC",
-          "address": "9QAsg9LebbvfGm1rQHfo1fX1JyEtwqJDes4DhYzbnqin",
-          "pool_created_at": "2026-12-11T23:41:46Z",
-          "age_hours": 11.01,
-          "reserve_usd": 1999.9987,
-          "volume_h24_usd": 16161.9126830923,
-          "fdv_usd": 2012.998069,
-          "tx_h24": 385
+          "name": "edgekit / SOL",
+          "address": "xKMCK8iP17SURt2Kc2TgLBaTdavDnngiDiTFgHJXVhW",
+          "pool_created_at": "2026-12-15T10:02:17Z",
+          "age_hours": 2.86,
+          "reserve_usd": 0.0,
+          "volume_h24_usd": 19357.6556149675,
+          "fdv_usd": 53125.52611,
+          "tx_h24": 5459
         },
         {
-          "name": "PUNCH / SOL",
-          "address": "GXHns77prCokrKwCPkUVAuwFDh3Ty9dzheMH33pYXEfh",
-          "pool_created_at": "2026-12-12T09:36:43Z",
-          "age_hours": 1.1,
-          "reserve_usd": 5022.6608,
-          "volume_h24_usd": 14789.4508509668,
-          "fdv_usd": 6093.235185,
-          "tx_h24": 578
-        },
-        {
-          "name": "CUBE / SOL",
-          "address": "AbzH7fRNAN1qjtoaAZP8KUriGKBpaD1MCN1dQSj2GHkE",
-          "pool_created_at": "2026-12-11T19:54:22Z",
-          "age_hours": 14.8,
-          "reserve_usd": 95.6569,
-          "volume_h24_usd": 12914.5419430269,
-          "fdv_usd": 59.82466091,
-          "tx_h24": 256
+          "name": "AYEBRAH / SOL",
+          "address": "9nwFKGXz4iKzPWdix9i7HwNR3KuAv1sSp3YgTy4Ug54m",
+          "pool_created_at": "2026-12-15T01:55:04Z",
+          "age_hours": 10.98,
+          "reserve_usd": 19474.4633,
+          "volume_h24_usd": 18177.4008951422,
+          "fdv_usd": 21395.31838,
+          "tx_h24": 1438
         }
       ],
       "cohorts": [
@@ -2039,16 +2036,16 @@
           "truncated_at_page_cap": true,
           "duplicates_removed": 2,
           "fetched_created_range_utc": [
-            "2026-12-11T19:38:52Z",
-            "2026-12-12T10:49:00Z"
+            "2026-12-14T21:51:46Z",
+            "2026-12-15T13:01:41Z"
           ],
           "survival": {
-            "reserve_gte_1000_usd_pct": 10.72,
-            "reserve_gte_10000_usd_pct": 1.0
+            "reserve_gte_1000_usd_pct": 12.22,
+            "reserve_gte_10000_usd_pct": 2.3
           },
-          "still_trading_pct": 15.43,
+          "still_trading_pct": 38.48,
           "median_reserve_usd": 0.0,
-          "median_volume_h24_usd": 0.01
+          "median_volume_h24_usd": 0.03
         },
         {
           "label": "~1d (20-28h old)",
@@ -2056,18 +2053,18 @@
             20,
             28
           ],
-          "pool_count": 484,
+          "pool_count": 573,
           "truncated_at_page_cap": false,
           "duplicates_removed": 0,
           "fetched_created_range_utc": [
-            "2026-12-11T06:57:11Z",
-            "2026-12-11T14:52:53Z"
+            "2026-12-14T09:09:51Z",
+            "2026-12-14T17:05:26Z"
           ],
           "survival": {
-            "reserve_gte_1000_usd_pct": 14.88,
-            "reserve_gte_10000_usd_pct": 1.24
+            "reserve_gte_1000_usd_pct": 14.14,
+            "reserve_gte_10000_usd_pct": 0.52
           },
-          "still_trading_pct": 23.76,
+          "still_trading_pct": 17.8,
           "median_reserve_usd": 0.0,
           "median_volume_h24_usd": 0.01
         },
@@ -2077,18 +2074,18 @@
             60,
             84
           ],
-          "pool_count": 998,
+          "pool_count": 995,
           "truncated_at_page_cap": true,
-          "duplicates_removed": 2,
+          "duplicates_removed": 5,
           "fetched_created_range_utc": [
-            "2026-12-09T11:23:19Z",
-            "2026-12-09T22:52:57Z"
+            "2026-12-12T13:15:27Z",
+            "2026-12-13T01:05:42Z"
           ],
           "survival": {
-            "reserve_gte_1000_usd_pct": 16.03,
-            "reserve_gte_10000_usd_pct": 2.51
+            "reserve_gte_1000_usd_pct": 13.37,
+            "reserve_gte_10000_usd_pct": 1.31
           },
-          "still_trading_pct": 0.1,
+          "still_trading_pct": 0.2,
           "median_reserve_usd": 0.0,
           "median_volume_h24_usd": 0.0
         },
@@ -2102,12 +2099,12 @@
           "truncated_at_page_cap": true,
           "duplicates_removed": 0,
           "fetched_created_range_utc": [
-            "2026-12-05T19:09:41Z",
-            "2026-12-06T10:52:42Z"
+            "2026-12-08T21:46:27Z",
+            "2026-12-09T13:06:52Z"
           ],
           "survival": {
-            "reserve_gte_1000_usd_pct": 14.2,
-            "reserve_gte_10000_usd_pct": 4.2
+            "reserve_gte_1000_usd_pct": 14.1,
+            "reserve_gte_10000_usd_pct": 3.5
           },
           "still_trading_pct": 0.1,
           "median_reserve_usd": 0.0,
@@ -2119,19 +2116,19 @@
             312,
             360
           ],
-          "pool_count": 9,
+          "pool_count": 18,
           "truncated_at_page_cap": false,
           "duplicates_removed": 0,
           "fetched_created_range_utc": [
-            "2026-11-27T16:11:38Z",
-            "2026-11-29T05:09:45Z"
+            "2026-11-30T16:03:47Z",
+            "2026-12-02T13:08:29Z"
           ],
           "survival": {
-            "reserve_gte_1000_usd_pct": 88.89,
-            "reserve_gte_10000_usd_pct": 0.0
+            "reserve_gte_1000_usd_pct": 61.11,
+            "reserve_gte_10000_usd_pct": 11.11
           },
-          "still_trading_pct": 0.0,
-          "median_reserve_usd": 2394.08,
+          "still_trading_pct": 5.56,
+          "median_reserve_usd": 1838.35,
           "median_volume_h24_usd": 0.0
         },
         {
@@ -2140,38 +2137,37 @@
             672,
             768
           ],
-          "pool_count": 10,
+          "pool_count": 9,
           "truncated_at_page_cap": false,
           "duplicates_removed": 0,
           "fetched_created_range_utc": [
-            "2026-11-10T14:03:17Z",
-            "2026-11-13T18:57:28Z"
+            "2026-11-13T18:18:26Z",
+            "2026-11-17T11:26:15Z"
           ],
           "survival": {
-            "reserve_gte_1000_usd_pct": 90.0,
-            "reserve_gte_10000_usd_pct": 20.0
+            "reserve_gte_1000_usd_pct": 88.89,
+            "reserve_gte_10000_usd_pct": 11.11
           },
-          "still_trading_pct": 20.0,
-          "median_reserve_usd": 2028.11,
+          "still_trading_pct": 11.11,
+          "median_reserve_usd": 1632.93,
           "median_volume_h24_usd": 0.0
         }
       ]
     }
   ],
   "headlines": [
-    "The decay curve (Pump.fun, share of indexed pools still trading > $100/24h by cohort age): 80.25% at ~1d (n=952) \u2192 0.83% at ~3d (n=969) \u2192 0.21% at ~7d (n=956) \u2192 6.1% at ~14d (n=1,000). Trading activity collapses within days of launch; the ~30d figure is not comparable \u2014 see index attrition in the limitations.",
-    "Pump.fun at ~7 days: only 0.21% of indexed pools still traded > $100 in 24h, and 0.63% hold >= $10k reserve (n=956, newest slice truncated at page cap).",
-    "Pump.fun at ~30 days: 9.0% still trading > $100/24h, 3.1% hold >= $10k, median reserve $1,706 (n=1000, newest slice truncated at page cap).",
-    "letsbonk.fun at ~7 days: only 0.0% of indexed pools still traded > $100 in 24h, and 0.0% hold >= $10k reserve (n=28).",
-    "Raydium LaunchLab at ~7 days: only 1.89% of indexed pools still traded > $100 in 24h, and 5.39% hold >= $10k reserve (n=371).",
-    "Raydium LaunchLab at ~30 days: 17.39% still trading > $100/24h, 34.78% hold >= $10k, median reserve $3,273 (n=23).",
+    "The decay curve (Pump.fun, share of indexed pools still trading > $100/24h by cohort age): 71.19% at ~1d (n=913) \u2192 0.31% at ~3d (n=972) \u2192 0.31% at ~7d (n=977) \u2192 4.6% at ~14d (n=1,000). Trading activity collapses within days of launch; the ~30d figure is not comparable \u2014 see index attrition in the limitations.",
+    "Pump.fun at ~7 days: only 0.31% of indexed pools still traded > $100 in 24h, and 0.92% hold >= $10k reserve (n=977, newest slice truncated at page cap).",
+    "Pump.fun at ~30 days: 5.0% still trading > $100/24h, 1.0% hold >= $10k, median reserve $2,319 (n=1000, newest slice truncated at page cap).",
+    "letsbonk.fun at ~7 days: only 0.0% of indexed pools still traded > $100 in 24h, and 0.0% hold >= $10k reserve (n=40).",
+    "Raydium LaunchLab at ~7 days: only 0.16% of indexed pools still traded > $100 in 24h, and 1.8% hold >= $10k reserve (n=612).",
+    "Raydium LaunchLab at ~30 days: 6.67% still trading > $100/24h, 33.33% hold >= $10k, median reserve $2,551 (n=15).",
     "Boop.fun: no indexed pools aged 6-8 days in Megafilter at fetch time (n=0).",
-    "Moonshot at ~7 days: only 3.45% of indexed pools still traded > $100 in 24h, and 0.0% hold >= $10k reserve (n=29).",
-    "Moonshot at ~30 days: 0.0% still trading > $100/24h, 0.0% hold >= $10k, median reserve $5,452 (n=2).",
-    "Bags.fm at ~7 days: only 0.0% of indexed pools still traded > $100 in 24h, and 15.38% hold >= $10k reserve (n=91).",
-    "Bags.fm at ~30 days: 0.0% still trading > $100/24h, 33.33% hold >= $10k, median reserve $1,731 (n=3).",
-    "Meteora DBC at ~7 days: only 0.1% of indexed pools still traded > $100 in 24h, and 4.2% hold >= $10k reserve (n=1000, newest slice truncated at page cap).",
-    "Meteora DBC at ~30 days: 20.0% still trading > $100/24h, 20.0% hold >= $10k, median reserve $2,028 (n=10).",
+    "Moonshot at ~7 days: only 0.0% of indexed pools still traded > $100 in 24h, and 0.0% hold >= $10k reserve (n=11).",
+    "Moonshot at ~30 days: 0.0% still trading > $100/24h, 0.0% hold >= $10k, median reserve $4,840 (n=2).",
+    "Bags.fm at ~7 days: only 0.62% of indexed pools still traded > $100 in 24h, and 20.37% hold >= $10k reserve (n=162).",
+    "Meteora DBC at ~7 days: only 0.1% of indexed pools still traded > $100 in 24h, and 3.5% hold >= $10k reserve (n=1000, newest slice truncated at page cap).",
+    "Meteora DBC at ~30 days: 11.11% still trading > $100/24h, 11.11% hold >= $10k, median reserve $1,633 (n=9).",
     "Reserve >= $1k is not survival on bonding-curve venues: median reserve sits around $1.3k even for newborn and zero-volume pools, so that threshold mostly measures the curve's starting reserve. Still-trading share and >= $10k reserve are the meaningful survival signals above."
   ]
 }

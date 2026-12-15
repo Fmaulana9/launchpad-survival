@@ -1,6 +1,6 @@
 # Launchpad Survival
 
-**Only 0.21% of indexed Pump.fun pools still trade > $100/day one week after
+**Only 0.31% of indexed Pump.fun pools still trade > $100/day one week after
 launch.** Launchpad Survival measures how fast Solana launchpad tokens die —
 per venue, by age cohort — so a trader knows which launchpads' tokens are
 worth watching after launch day, and which are gone within 24 hours.
@@ -20,36 +20,35 @@ methodology section states exactly what the numbers can and cannot claim.
 A Solana trader or researcher deciding which launchpad's tokens are worth
 watching a week after launch — and which venues' activity is gone within a day.
 Headline findings first, then charts, then methodology. From the bundled
-CoinGecko Pro cohort snapshot (12 Dec 2026 10:42 UTC; Megafilter returns pools
+CoinGecko Pro cohort snapshot (15 Dec 2026 12:53 UTC; Megafilter returns pools
 CoinGecko still indexes, so these are upper bounds — see Methodology):
 
 - **The decay curve is a cliff, not a slope.** Share of indexed Pump.fun pools
-  still trading > $100/24h by cohort age: 80.25% at ~1d (n=952) → 0.83% at
-  ~3d (n=969) → 0.21% at ~7d (n=956) → 6.1% at ~14d (n=1,000, index attrition
-  — see below). Same shape everywhere: Raydium LaunchLab 49.33% → 0.71% →
-  1.89%, Meteora DBC 23.76% → 0.1% → 0.1%, Bags.fm 60.0% → 3.23% → 0%,
-  letsbonk.fun 40.0% → 2.5% → 0% (small n). If you watch launchpad tokens a
+  still trading > $100/24h by cohort age: 71.19% at ~1d (n=913) → 0.31% at
+  ~3d (n=972) → 0.31% at ~7d (n=977) → 4.6% at ~14d (n=1,000, index attrition
+  — see below). Same shape everywhere: Raydium LaunchLab 69.77% → 1.27% →
+  0.16%, Meteora DBC 17.8% → 0.2% → 0.1%, Bags.fm 96.08% → 0.6% → 0.62%,
+  letsbonk.fun 66.67% → 0% → 0% (small n). If you watch launchpad tokens a
   week later, you are watching almost nothing.
 - **Almost nothing still trades at ~7 days.** Share of indexed 6–8d-old pools
-  that traded > $100 in 24h: Pump.fun 0.21% (n=956, newest slice truncated at
-  page cap), Meteora DBC 0.1% (n=1,000, truncated), Raydium LaunchLab 1.89%
-  (n=371), Moonshot 3.45% (n=29), letsbonk.fun 0% (n=28), Bags.fm 0% (n=91).
-  Boop.fun has no indexed pools in any cohort window (n=0).
-- **≥$10k reserve at ~7 days is rare too:** Pump.fun 0.63%, Meteora DBC 4.2%,
-  Raydium LaunchLab 5.39%, Bags.fm 15.38% (but median reserve $0 — bimodal),
+  that traded > $100 in 24h: Bags.fm 0.62% (n=162), Pump.fun 0.31% (n=977,
+  newest slice truncated at page cap), Raydium LaunchLab 0.16% (n=612),
+  Meteora DBC 0.1% (n=1,000, truncated), letsbonk.fun 0% (n=40), Moonshot 0%
+  (n=11). Boop.fun has no indexed pools in any cohort window (n=0).
+- **≥$10k reserve at ~7 days is rare too:** Pump.fun 0.92%, Meteora DBC 3.5%,
+  Raydium LaunchLab 1.8%, Bags.fm 20.37% (but median reserve $0 — bimodal),
   letsbonk.fun and Moonshot 0%.
 - **Reserve ≥$1k is not survival.** Median reserve is ~$1.3k for Pump.fun
-  pools at birth, at ~7d and with zero volume (63.28% of its ~7d cohort holds
-  ≥$1k while 0.21% still trades) — that threshold mostly measures the bonding
+  pools at birth, at ~7d and with zero volume (61.41% of its ~7d cohort holds
+  ≥$1k while 0.31% still trades) — that threshold mostly measures the bonding
   curve's starting reserve.
 - **Older cohorts look "more alive" because of index attrition**, not revival:
-  Pump.fun still-trading rises to 6.1% at ~14d and 9.0% at ~30d (n=1,000,
+  Pump.fun still-trading rises to 4.6% at ~14d and 5.0% at ~30d (n=1,000,
   truncated) as dead pools drop out of the index. Small-n venues at ~30d:
-  Raydium LaunchLab 17.39% trading / 34.78% ≥$10k (n=23), Meteora DBC 20% /
-  20% (n=10), Bags.fm 0% / 33.33% (n=3), Moonshot 0% / 0% (n=2),
-  letsbonk.fun n=0.
+  Raydium LaunchLab 6.67% trading / 33.33% ≥$10k (n=15), Meteora DBC 11.11% /
+  11.11% (n=9), Moonshot 0% / 0% (n=2), Bags.fm and letsbonk.fun n=0.
 
-![Bar chart: share of indexed pools still trading > $100/24h at ~7 days, by launchpad — Moonshot 3.45% (n=29), Raydium LaunchLab 1.89% (n=371), Pump.fun 0.21% (n=956), Meteora DBC 0.1% (n=1,000), letsbonk.fun and Bags.fm 0%](assets/still-trading-7d.png)
+![Bar chart: share of indexed pools still trading > $100/24h at ~7 days, by launchpad — Bags.fm 0.62% (n=162), Pump.fun 0.31% (n=977), Raydium LaunchLab 0.16% (n=612), Meteora DBC 0.1% (n=1,000), letsbonk.fun and Moonshot 0%](assets/still-trading-7d.png)
 
 Earlier free-tier visible sample (12 Dec 2026, top-200 pools per venue by 24h
 volume, 1,208 pools) told the same story from the other side: 96.2% of
@@ -133,7 +132,7 @@ measures time since graduation, not since launch.
   launch survival.
 - **Selection strengthens with age.** Dead pools drop out of the index over
   time, so older cohorts can look more alive than younger ones (Pump.fun
-  still-trading: 0.21% at ~7d, 6.1% at ~14d, 9.0% at ~30d). That is index
+  still-trading: 0.31% at ~7d, 4.6% at ~14d, 5.0% at ~30d). That is index
   attrition, not tokens coming back to life. Do not compare age cohorts as if
   they were the same pools tracked over time; cohorts are cross-sectional.
 - **24h volume window.** Still-trading uses trailing 24h volume. For ~1d
@@ -144,10 +143,10 @@ measures time since graduation, not since launch.
   per cohort, sorted newest-first (`sort=pool_created_at_desc`; without it the
   endpoint defaults to trending, which would bias survival up). A truncated
   cohort is the newest time slice of its window — Pump.fun's ~7d slice spans
-  45 minutes of creation time, its ~30d slice 3.7 days. Truncated cohorts are
+  42 minutes of creation time, its ~30d slice 3.0 days. Truncated cohorts are
   flagged and each cohort records the creation-time range actually fetched.
   Duplicate pool addresses across pages are removed before counting (Pump.fun
-  cohorts had 14–48 duplicates per ~1,000 rows).
+  cohorts had 23–87 duplicates per ~1,000 rows).
 - **Reserve floor.** Bonding-curve pools report ~$1.3k median reserve at
   birth and keep it with zero volume, so "reserve ≥ $1k" mostly measures the
   curve's starting reserve. Still-trading share (24h volume > $100) and

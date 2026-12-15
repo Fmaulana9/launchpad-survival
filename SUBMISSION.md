@@ -9,7 +9,7 @@ Launchpad Survival
 
 ## One-line pitch
 
-Only 0.21% of indexed Pump.fun pools still trade > $100/day one week after
+Only 0.31% of indexed Pump.fun pools still trade > $100/day one week after
 launch. Launchpad Survival measures the survival decay curve across 7 Solana
 launchpads (6 age cohorts, CoinGecko Megafilter data) so a trader knows which
 venues' tokens are worth watching after launch day — and which are gone
@@ -31,14 +31,14 @@ still-trading decay curve (> $100/24h), reserve survival (≥$1k / ≥$10k),
 median reserve and volume by launchpad, with n and truncation flagged.
 Megafilter only returns pools CoinGecko still indexes, so survival is measured
 among indexed pools — an upper bound, stated everywhere the numbers appear.
-Bundled snapshot (12 Dec 2026 10:42 UTC): Pump.fun still-trading share decays
-80.25% at ~1d (n=952) → 0.83% at ~3d (n=969) → 0.21% at ~7d (n=956, newest
-slice truncated), with 0.63% holding ≥$10k reserve at ~7d while 63.28% holds
+Bundled snapshot (15 Dec 2026 12:53 UTC): Pump.fun still-trading share decays
+71.19% at ~1d (n=913) → 0.31% at ~3d (n=972) → 0.31% at ~7d (n=977, newest
+slice truncated), with 0.92% holding ≥$10k reserve at ~7d while 61.41% holds
 ≥$1k — median reserve sits ~$1.3k even for newborn/zero-volume bonding-curve
 pools, so ≥$1k mostly measures the curve's starting reserve, not survival.
-At ~7 days: Meteora DBC 0.1% still trading (n=1,000, truncated), Raydium
-LaunchLab 1.89% (n=371), Moonshot 3.45% (n=29), letsbonk.fun and Bags.fm 0%
-(n=28 / n=91), Boop.fun no indexed pools (n=0). Without a key the pipeline
+At ~7 days: Bags.fm 0.62% still trading (n=162), Raydium LaunchLab 0.16%
+(n=612), Meteora DBC 0.1% (n=1,000, truncated), letsbonk.fun and Moonshot 0%
+(n=40 / n=11), Boop.fun no indexed pools (n=0). Without a key the pipeline
 falls back to the public GeckoTerminal API (CoinGecko's onchain product, same
 pool schema) top-pools listing and labels the result a visible sample rather
 than a cohort.
@@ -70,12 +70,12 @@ fixed it, but a docs warning would save others. (2) The response does not
 report total pools matching the filters or how many created pools have
 dropped out of the index, so true survival denominators are unknowable from
 the API — even an approximate total would help. (3) Duplicate pool addresses
-appear across pages (14–48 per ~1,000 rows in Pump.fun cohorts); clients must
+appear across pages (23–87 per ~1,000 rows in Pump.fun cohorts); clients must
 dedupe by address. (4) What worked great: `pool_created_hour_min/max` +
 `dexes` filters made per-venue age cohorts a single query, and the pool
 schema matches GeckoTerminal exactly, so the free fallback shares one parser.
 
-## Demo video script (under 3 minutes, re-rendered from cohort snapshot)
+## Demo video script (under 3 minutes; recorded from the 12 Dec snapshot — dashboard/README refreshed 15 Dec, same finding)
 
 - **Hook.** "Every day, thousands of tokens launch on Solana. A week later,
   how many are still alive? … only 0.21% of indexed Pump.fun pools still
@@ -98,5 +98,4 @@ schema matches GeckoTerminal exactly, so the free fallback shares one parser.
 
 - GitHub repo: https://github.com/Fmaulana9/launchpad-survival
 - Live dashboard: https://fmaulana9.github.io/launchpad-survival/
-- Demo video: TBD — re-rendered from the cohort snapshot, pending upload
-  (previous free-sample cut: https://youtu.be/K90Z5FaUgyM)
+- Demo video: https://youtu.be/Ym3hSlcRChI (unlisted)
